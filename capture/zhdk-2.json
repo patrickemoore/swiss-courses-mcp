@@ -1,0 +1,5 @@
+[
+ {"name": "zhdk-detail-nosem.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&course_id=319942", "method": "GET"},
+ {"name": "zhdk-lessons.json", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&course_id=319942&ajax_tab%5Bcoursetabs%5D=lessons", "method": "GET"},
+ {"name": "zhdk-search-fall2025.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=227143&search=Fotografie", "method": "GET"}
+]
