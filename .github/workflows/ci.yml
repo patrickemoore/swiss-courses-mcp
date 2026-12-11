@@ -155,3 +155,15 @@ jobs:
             code="$(curl -s -o /dev/null -w '%{http_code}' -X POST "${URL}/mcp")"
             echo "::notice::Deployed privately (public=false); unauthenticated call answered ${code}"
           fi
+
+  publish:
+    name: Publish to the MCP Registry
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - *checkout
+      - run: scripts/publish_registry.sh

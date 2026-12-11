@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.patrickemoore/swiss-courses-mcp",
+  "title": "Swiss Course Catalogues",
+  "description": "Search course catalogues of Swiss universities (UZH, ETH, UNIGE, Basel, Fribourg, USI).",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/patrickemoore/swiss-courses-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/patrickemoore/swiss-courses-mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://swiss-courses-mcp-53157431770.europe-west1.run.app/mcp"
+    }
+  ]
+}

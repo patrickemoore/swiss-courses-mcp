@@ -49,7 +49,9 @@ site only shows up as an entry under `errors`. Design notes: [docs/design.md](do
 ## Quick start
 
 The hosted instance needs no install: add `https://swiss-courses-mcp-53157431770.europe-west1.run.app/mcp`
-as a remote MCP connector (Claude: Settings → Connectors → Add custom connector). It scales to zero and
+as a remote MCP connector (Claude: Settings → Connectors → Add custom connector). It is listed in the
+[official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.patrickemoore/swiss-courses-mcp)
+as `io.github.patrickemoore/swiss-courses-mcp`. It scales to zero and
 sits behind a hard spending cap, so the first call after a quiet spell takes a few seconds.
 
 To run it locally instead, you need [uv](https://docs.astral.sh/uv/). Add this to your MCP client's configuration

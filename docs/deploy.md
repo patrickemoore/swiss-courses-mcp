@@ -40,6 +40,14 @@ one rule: Allow all). Other projects keep the organisation's policy.
 the job is exchanged for a short-lived token of `deployer@`. The pool only trusts
 `patrickemoore/swiss-courses-mcp` on `refs/heads/main`, so branches and forks can't deploy.
 
+## MCP Registry
+`server.json` is the entry in the official MCP Registry (`io.github.patrickemoore/swiss-courses-mcp`,
+remote endpoint only). After a successful deploy the `Publish to the MCP Registry` job runs
+`scripts/publish_registry.sh`: it signs in with the job's GitHub OIDC token, which proves ownership
+of the `io.github.patrickemoore` namespace, and publishes if that version isn't listed yet. To
+publish a change to the entry, bump `version` in both `pyproject.toml` and `server.json`
+(`tests/test_server_json.py` keeps them equal).
+
 ## Known limits
 USI's catalogue is behind Cloudflare, which refuses Google's and GitHub's data-centre addresses.
 On the hosted instance USI shows up under `errors`; it works when you run the server locally.
