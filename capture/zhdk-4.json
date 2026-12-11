@@ -1,0 +1,5 @@
+[
+ {"name": "zhdk-v4-search.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&search=Sound+Design", "method": "GET"},
+ {"name": "zhdk-v4-search-eq.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis=&semester_id=266846&search=Sound+Design", "method": "GET"},
+ {"name": "zhdk-v4-search-umlaut.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&search=K%C3%B6rper", "method": "GET"}
+]
