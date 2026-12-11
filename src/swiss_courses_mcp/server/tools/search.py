@@ -35,7 +35,7 @@ async def run_search(
 def register(server: MCPServer, catalogue: Catalogue) -> None:
     """Register the tool on ``server``."""
 
-    @tool(server)
+    @tool(server, "Search courses")
     async def search_courses(  # noqa: PLR0913, PLR0917 - MCP tools take named arguments
         query: str,
         universities: list[str] | None = None,

@@ -37,12 +37,12 @@ async def fetch_document(catalogue: Catalogue, key: str) -> dict[str, Any]:
 def register(server: MCPServer, catalogue: Catalogue) -> None:
     """Register both tools on ``server``."""
 
-    @tool(server)
+    @tool(server, "Search courses (ChatGPT)")
     async def search(query: str) -> dict[str, Any]:
         """Search every Swiss catalogue for the current semester; ids go to fetch."""
         return await search_results(catalogue, query)
 
-    @tool(server)
+    @tool(server, "Fetch a course (ChatGPT)")
     async def fetch(id: str) -> dict[str, Any]:  # noqa: A002 - name fixed by ChatGPT's spec
         """Full details of one course by the id search returned, e.g. 'uzh:50934197'."""
         return await fetch_document(catalogue, id)

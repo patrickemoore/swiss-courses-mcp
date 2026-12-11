@@ -1,5 +1,6 @@
 from typing import Any
 
+import httpx
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
@@ -15,9 +16,14 @@ async def call(catalogue: Catalogue, name: str, **arguments: Any) -> dict[str, A
     return structured
 
 
-async def test_every_tool_is_read_only(catalogue: Catalogue) -> None:
+async def test_every_tool_is_read_only_and_titled(catalogue: Catalogue) -> None:
     tools = await build_server(catalogue).list_tools()
-    assert all(t.annotations and t.annotations.read_only_hint for t in tools)
+    for t in tools:
+        assert t.annotations is not None, t.name
+        assert t.annotations.read_only_hint, t.name
+        assert t.title, t.name
+        assert t.annotations.title == t.title, t.name
+        assert len(t.name) <= 64, t.name
 
 
 async def test_list_universities(catalogue: Catalogue) -> None:
@@ -69,3 +75,11 @@ async def test_chatgpt_search_and_fetch(catalogue: Catalogue) -> None:
     doc = await call(catalogue, "fetch", id="alpha:1")
     assert doc["metadata"]["university"] == "alpha"
     assert '"ects": 6.0' in doc["text"]
+
+
+async def test_favicon_route_serves_the_icon(catalogue: Catalogue) -> None:
+    app = build_server(catalogue).streamable_http_app(stateless_http=True)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        response = await c.get("/favicon.ico")
+    assert (response.status_code, response.headers["content-type"]) == (200, "image/png")
+    assert response.content.startswith(b"\x89PNG")

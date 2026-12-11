@@ -14,7 +14,7 @@ from swiss_courses_mcp.server.tools.dump import dump
 def register(server: MCPServer, catalogue: Catalogue) -> None:
     """Register the tool on ``server``."""
 
-    @tool(server)
+    @tool(server, "List programmes")
     async def list_programmes(university: str, semester: str | None = None) -> dict[str, Any]:
         """Study programmes (as a tree) where the catalogue publishes them.
 

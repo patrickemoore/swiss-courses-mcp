@@ -12,7 +12,7 @@ from swiss_courses_mcp.server.tools.dump import dump
 def register(server: MCPServer, catalogue: Catalogue) -> None:
     """Register the tool on ``server``."""
 
-    @tool(server)
+    @tool(server, "List semesters")
     async def list_semesters(university: str) -> dict[str, Any]:
         """List the semesters a university's catalogue offers, with native codes."""
         semesters = await catalogue.get(university).list_semesters()

@@ -11,7 +11,6 @@ from mcp.types import ToolAnnotations
 
 from swiss_courses_mcp.adapters.base import UnsupportedError
 
-READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=True, idempotent_hint=True)
 ToolFn = Callable[..., Awaitable[dict[str, Any]]]
 
 
@@ -31,6 +30,13 @@ def guard(fn: ToolFn) -> ToolFn:
     return wrapper
 
 
-def tool(server: MCPServer) -> Callable[[ToolFn], ToolFn]:
-    """Register a read-only, guarded tool: ``@tool(server)``."""
-    return lambda fn: server.tool(annotations=READ_ONLY)(guard(fn))
+def read_only(title: str) -> ToolAnnotations:
+    """Annotations for a tool that only reads public catalogues."""
+    return ToolAnnotations(
+        title=title, read_only_hint=True, open_world_hint=True, idempotent_hint=True
+    )
+
+
+def tool(server: MCPServer, title: str) -> Callable[[ToolFn], ToolFn]:
+    """Register a read-only, guarded tool: ``@tool(server, "Search courses")``."""
+    return lambda fn: server.tool(title=title, annotations=read_only(title))(guard(fn))

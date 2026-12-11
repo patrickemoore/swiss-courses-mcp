@@ -4,13 +4,11 @@ import argparse
 import os
 from collections.abc import Sequence
 
-from mcp.server.transport_security import TransportSecuritySettings
-
 from swiss_courses_mcp import __version__
 from swiss_courses_mcp.adapters.registry import build_adapters
 from swiss_courses_mcp.catalogue import Catalogue
 from swiss_courses_mcp.core.http import Fetcher
-from swiss_courses_mcp.server.app import build_server
+from swiss_courses_mcp.server.app import PUBLIC, build_server
 
 
 def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
@@ -30,12 +28,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     if args.transport == "stdio":
         server.run("stdio")
         return
-    # Public, read-only data and no auth: DNS-rebinding checks would only block proxies.
-    security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
     server.run(
         "streamable-http",
         host=args.host,
         port=args.port,
         stateless_http=True,
-        transport_security=security,
+        transport_security=PUBLIC,
     )

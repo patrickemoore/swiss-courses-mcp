@@ -27,7 +27,7 @@ async def describe(adapter: Adapter, *, check: bool) -> dict[str, Any]:
 def register(server: MCPServer, catalogue: Catalogue) -> None:
     """Register the tool on ``server``."""
 
-    @tool(server)
+    @tool(server, "List universities")
     async def list_universities(check_health: bool = False) -> dict[str, Any]:  # noqa: FBT001, FBT002
         """List covered universities with capabilities and data freshness.
 

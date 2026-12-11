@@ -20,7 +20,7 @@ def split_key(university: str, course_id: str) -> tuple[str, str]:
 def register(server: MCPServer, catalogue: Catalogue) -> None:
     """Register the tool on ``server``."""
 
-    @tool(server)
+    @tool(server, "Get course details")
     async def get_course(university: str, course_id: str) -> dict[str, Any]:
         """Full details for one course, always fetched live from the source.
 

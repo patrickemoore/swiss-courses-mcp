@@ -10,7 +10,7 @@ README = Path(__file__).parent.parent / "README.md"
 
 
 def readme_tools() -> dict[str, str]:
-    section = README.read_text(encoding="utf-8").split("## Tools", 1)[1].split("\n## ", 1)[0]
+    section = README.read_text(encoding="utf-8").split("## What it does", 1)[1].split("\n## ", 1)[0]
     rows = re.findall(r"^\| `(\w+)` \|.*\| (yes|no) \|$", section, flags=re.MULTILINE)
     return dict(rows)
 

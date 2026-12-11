@@ -16,6 +16,7 @@ dependencies = [
     "mcp>=2.3.0",
     "pydantic>=2.14.4",
     "selectolax>=1.0.2",
+    "starlette>=1.10.0",
 ]
 
 [project.scripts]
@@ -32,6 +33,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "deptry>=0.25.1",
+    "hypothesis>=6.173.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
@@ -48,10 +50,18 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["D203", "D213", "COM812", "ISC001", "CPY001"]
+ignore = [
+  "D203",   # conflicts with D211 (no blank line before a class docstring)
+  "D213",   # conflicts with D212 (summary on the docstring's first line)
+  "COM812", # conflicts with the formatter
+  "ISC001", # conflicts with the formatter
+  "CPY001", # the licence is in LICENSE; no per-file copyright headers
+]
 
 [tool.ruff.lint.per-file-ignores]
+# Tests: plain asserts, literal expected values, private access; docstrings and types optional.
 "tests/**" = ["S101", "D", "PLR2004", "ANN", "SLF001", "INP001"]
+# Scripts are run as files, not imported, and report with print.
 "scripts/**" = ["INP001", "T201"]
 "infra/**" = ["INP001"]
 "docs/**" = ["INP001"]
@@ -66,7 +76,10 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 addopts = "--strict-markers -m \"not live\""
-markers = ["live: hits real university endpoints (run only in the live workflow)"]
+markers = [
+  "live: hits real university endpoints (run only in the live workflow)",
+  "e2e: drives the server over its HTTP transport",
+]
 
 [tool.coverage.run]
 branch = true
