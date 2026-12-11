@@ -12,11 +12,12 @@ from swiss_courses_mcp.adapters.uzh import UZHAdapter
 from swiss_courses_mcp.core.http import Fetcher
 
 ADAPTER_TYPES: tuple[type[Adapter], ...] = (
-    UZHAdapter,
+    # One line per adapter, sorted by class name, so parallel additions merge cleanly.
+    BaselAdapter,
     ETHAdapter,
     UNIGEAdapter,
-    BaselAdapter,
     USIAdapter,
+    UZHAdapter,
     UnifrAdapter,
     UniluAdapter,
     UnineAdapter,
