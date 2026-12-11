@@ -14,6 +14,9 @@ BASE = "https://www.ksl.unibe.ch/KSL"
 SEARCH_PAGE = f"{BASE}/veranstaltungen"
 HEADERS = {"Accept-Language": "en"}
 BUTTON = "googleSucheContainer:searchVeranstaltungButton"
+# Session pages must never come from the cache; a negative TTL stays expired even where the
+# monotonic clock is coarse (Windows), unlike 0.
+NO_CACHE = -1.0
 MODES = {"from_current": "1", "all": "2"}
 
 
@@ -27,7 +30,7 @@ class UnibeAdapter(Adapter):
     async def _page(self, url: str, marker: str, params: dict[str, str] | None = None) -> str:
         """GET a session-bound page uncached; retry once when an expired session redirects."""
         for _ in range(2):
-            html = await self.fetcher.text(url, ttl=0, params=params, headers=HEADERS)
+            html = await self.fetcher.text(url, ttl=NO_CACHE, params=params, headers=HEADERS)
             if marker in html:
                 return html
         msg = f"KSL did not return the expected page for {url}"
