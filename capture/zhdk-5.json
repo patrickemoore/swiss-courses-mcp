@@ -1,0 +1,22 @@
+[
+ {
+  "name": "zhdk-final-home.html",
+  "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis",
+  "method": "GET"
+ },
+ {
+  "name": "zhdk-final-search.html",
+  "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&search=machine+learning",
+  "method": "GET"
+ },
+ {
+  "name": "zhdk-final-detail.html",
+  "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&course_id=319942",
+  "method": "GET"
+ },
+ {
+  "name": "zhdk-final-lessons.json",
+  "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&course_id=319942&ajax_tab%5Bcoursetabs%5D=lessons",
+  "method": "GET"
+ }
+]
