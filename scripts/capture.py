@@ -1,4 +1,4 @@
-"""Fetch the requests in capture/requests.json from a CI runner; publish bodies as check runs.
+"""Fetch the requests in capture/*.json files added by a push; publish bodies as check runs.
 
 The sandbox used for development cannot reach university hosts, but GitHub runners can. Each
 response is gzipped, base64-encoded and split across check runs named ``capture <name> i/n``,
@@ -9,12 +9,12 @@ import base64
 import gzip
 import json
 import os
+import subprocess
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
 
-REQUESTS = Path("capture/requests.json")
 CHUNK = 60_000
 AGENT = "swiss-courses-mcp/capture (+https://github.com/patrickemoore/swiss-courses-mcp/issues)"
 
@@ -60,12 +60,17 @@ def publish(name: str, status: str, body: bytes) -> None:
         urllib.request.urlopen(request, timeout=30).close()  # noqa: S310
 
 
+def changed_files() -> list[Path]:
+    """Request files that the pushed commit added or changed."""
+    command = ["git", "diff", "--name-only", "--diff-filter=AM", "HEAD~1", "HEAD", "--", "capture"]
+    names = subprocess.check_output(command, text=True).split()  # noqa: S603
+    return [Path(n) for n in names if n.endswith(".json")]
+
+
 def main() -> None:
-    """Capture every request listed in the requests file, if there is one."""
-    if not REQUESTS.exists():
-        print("no capture/requests.json; nothing to capture")
-        return
-    for spec in json.loads(REQUESTS.read_text(encoding="utf-8")):
+    """Capture every request listed in the request files of the pushed commit."""
+    specs = [s for f in changed_files() for s in json.loads(f.read_text(encoding="utf-8"))]
+    for spec in specs:
         status, body = fetch(spec)
         print(f"{spec['name']}: {status}, {len(body)} bytes")
         publish(spec["name"], status, body)

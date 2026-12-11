@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    paths-ignore: ["capture/**"]
   schedule:
     - cron: "17 5 * * *" # daily live check of every adapter
 
