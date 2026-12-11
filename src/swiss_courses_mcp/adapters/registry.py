@@ -1,12 +1,22 @@
 """The list of adapters the server ships with."""
 
 from swiss_courses_mcp.adapters.base import Adapter
+from swiss_courses_mcp.adapters.basel import BaselAdapter
 from swiss_courses_mcp.adapters.eth import ETHAdapter
+from swiss_courses_mcp.adapters.unifr import UnifrAdapter
 from swiss_courses_mcp.adapters.unige import UNIGEAdapter
+from swiss_courses_mcp.adapters.usi import USIAdapter
 from swiss_courses_mcp.adapters.uzh import UZHAdapter
 from swiss_courses_mcp.core.http import Fetcher
 
-ADAPTER_TYPES: tuple[type[Adapter], ...] = (UZHAdapter, ETHAdapter, UNIGEAdapter)
+ADAPTER_TYPES: tuple[type[Adapter], ...] = (
+    UZHAdapter,
+    ETHAdapter,
+    UNIGEAdapter,
+    BaselAdapter,
+    USIAdapter,
+    UnifrAdapter,
+)
 
 
 def build_adapters(fetcher: Fetcher) -> list[Adapter]:
