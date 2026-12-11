@@ -62,7 +62,7 @@ Needs [uv](https://docs.astral.sh/uv/). Add this to your MCP client's configurat
 }
 ```
 
-To host it over streamable HTTP (for remote connectors):
+To host it over streamable HTTP (for remote connectors; the public instance runs on Cloud Run, see [docs/deploy.md](docs/deploy.md)):
 
 ```bash
 docker build -t swiss-courses-mcp .

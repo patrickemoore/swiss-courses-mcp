@@ -81,10 +81,21 @@ jobs:
       - *uv
       - run: uv run pytest -m live -v -p no:cacheprovider
 
+  infra:
+    name: Infrastructure (fmt, validate, tflint)
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - run: scripts/install_tofu.sh
+      - run: tofu -chdir=infra fmt -check -recursive
+      - run: tofu -chdir=infra init -backend=false -input=false
+      - run: tofu -chdir=infra validate
+      - run: cd infra && tflint --init && tflint
+
   checks:
     name: All checks
     if: always()
-    needs: [lint, commits, test, container]
+    needs: [lint, commits, test, container, infra]
     runs-on: ubuntu-latest
     steps:
       - name: Every required job passed
@@ -93,3 +104,44 @@ jobs:
         run: |
           echo "$RESULTS"
           for r in $RESULTS; do [ "$r" = "success" ] || exit 1; done
+
+  deploy:
+    name: Deploy to Cloud Run
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - *checkout
+      - name: Skip until the project is bootstrapped
+        id: ready
+        run: if [ -f infra/deploy.env ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "::notice::infra/deploy.env missing; run infra/bootstrap.sh first"; fi
+      - name: Load deployment settings and credentials
+        if: steps.ready.outputs.go
+        run: |
+          set -a && . infra/deploy.env && set +a
+          cat infra/deploy.env >> "$GITHUB_ENV"
+          scripts/gcp_credentials.sh
+      - if: steps.ready.outputs.go
+        run: scripts/install_tofu.sh
+      - name: Build and push the image
+        if: steps.ready.outputs.go
+        run: |
+          registry="${REGION}-docker.pkg.dev/${PROJECT_ID}/swiss-courses-mcp"
+          echo "IMAGE=${registry}/server:${GITHUB_SHA::12}" >> "$GITHUB_ENV"
+          gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin "https://${REGION}-docker.pkg.dev"
+          docker build -t "${registry}/server:${GITHUB_SHA::12}" .
+          docker push -q "${registry}/server:${GITHUB_SHA::12}"
+      - name: Apply infrastructure with the new image
+        if: steps.ready.outputs.go
+        run: |
+          gcloud storage cp "gs://${PROJECT_ID}-tfstate/config.tfvars" infra/config.tfvars
+          tofu -chdir=infra init -input=false -backend-config="bucket=${PROJECT_ID}-tfstate"
+          tofu -chdir=infra apply -input=false -auto-approve -var-file=config.tfvars -var "image=${IMAGE}"
+          echo "URL=$(tofu -chdir=infra output -raw url)" >> "$GITHUB_ENV"
+      - name: Smoke test the live endpoint
+        if: steps.ready.outputs.go
+        run: scripts/smoke_test.sh "${URL}/mcp"
