@@ -1,0 +1,6 @@
+[
+ {"name": "zhdk-v3-home.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis=", "method": "GET"},
+ {"name": "zhdk-v3-search.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis=&semester_id=266846&search=Sound+Design", "method": "GET"},
+ {"name": "zhdk-v3-detail.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis=&course_id=319942", "method": "GET"},
+ {"name": "zhdk-v3-lessons.json", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis=&semester_id=266846&course_id=319942&ajax_tab%5Bcoursetabs%5D=lessons", "method": "GET"}
+]
