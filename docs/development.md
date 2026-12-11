@@ -30,5 +30,5 @@ tests/         mirrors src; fixtures/ holds recorded responses; live/ hits the r
 ## CI
 Every push runs lint, types, limits, dead-code and dependency checks, tests on Linux, macOS
 and Windows, a commit-authorship check and a container build with a smoke test. The `All
-checks` job gates them. A `live` job runs against the real catalogues daily and on `main`.
+checks` job gates them. A `live` job runs against the real catalogues on every push and daily; it reports each adapter as an annotation and does not gate.
 Work is pushed to a branch and `main` is fast-forwarded once `All checks` is green.

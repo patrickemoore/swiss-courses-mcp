@@ -77,7 +77,7 @@ uv run pytest                # unit and end-to-end tests on recorded responses
 uv run pytest -m live        # hits the real catalogues (needs open internet)
 ```
 
-CI runs the first on Linux, macOS and Windows on every push, and the live check daily.
+CI runs the first on Linux, macOS and Windows on every push, and the live check on every push and daily (it reports but does not gate).
 What has been verified against the real sites, and when: [docs/verification.md](docs/verification.md).
 
 ## Being a good citizen

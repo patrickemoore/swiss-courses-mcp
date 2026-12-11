@@ -75,7 +75,6 @@ jobs:
 
   live:
     name: Live check against the real catalogues
-    if: github.event_name == 'schedule' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - *checkout
