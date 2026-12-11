@@ -13,10 +13,9 @@ Status as of 11 December 2026. "Endpoint" is what the adapter calls.
 | `unifr` | Fribourg | POST `connector.php?action=getlist` (`texte`, `page`, `semestres`); `course.html?show=` | yes | yes | First result page only (12 hits); type and language come back in French |
 | `unilu` | Lucerne | `search?Titel=&Semester=HS26`, `details?code=HS261041` | yes | yes | The WebForms portal also answers these bookmarkable GETs (cookie set on first redirect). Title search only, all hits on one page; semesters it doesn't list are not queried, since it would ignore them |
 | `unine` | Neuchâtel | WordPress `wp-json/wp/v2/pages` (embedded plan iframes), then `desc_data/plans{year}/plan_{id}_{year}.html` | yes | yes | No search upstream: a daily in-memory index of the current year's 73 study plans (one request each at 1/s, so the first search after a restart answers "still being built" for about a minute). Details come from the index; the full description is the linked PDF |
+| `unibe` | Bern | KSL `veranstaltungen` (opens a session and a page version), then the form's Ajax button `veranstaltungenForm-googleSucheContainer-searchVeranstaltungButton`; `kurzansicht?stammNr=&semester=&lfdNr=` | yes | yes | Ids are `442173-HS2026-0`. First result page only (50 hits). Semesters derived from the 'Search from HS…' options. Short form has no language or faculty |
 
 ## Not yet covered
-- **Bern** (KSL, Apache Wicket): stateful. Built only after a server-side test shows it is
-  reachable.
 - **UNIL.** SylviaAcad (`applicationspub.unil.ch/.../Ud/recherche.php`, `ficheCours.php`) sits
   behind F5 BIG-IP bot defence. Tested from a GitHub runner on 11 Dec 2026: requests with our
   honest User-Agent get the connection reset, and a browser User-Agent only gets the `TSPD`

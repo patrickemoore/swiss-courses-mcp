@@ -17,6 +17,9 @@ What has run against the real catalogues, and how to repeat it.
   adding `semestres=255` restricted them to spring 2027. `course.html?show=132257` parsed.
 - **Lucerne:** `portal.unilu.ch/search?Titel=machine learning&Semester=HS26` returned 3 rows;
   `details?code=HS261041` parsed. Without cookies the portal redirects once to set one.
+- **Bern:** KSL `veranstaltungen` redirected to page version `?1` and set a session; the search
+  button's Wicket Ajax POST for "machine learning" (from HS2026) returned 77 rows, 50 per page.
+  `kurzansicht?stammNr=442173&semester=HS2026&lfdNr=0` parsed.
 
 The fixtures in `tests/fixtures/` are trimmed copies of these responses with placeholder names.
 
@@ -37,3 +40,6 @@ The job runs on every push and daily, and writes one annotation per check, so th
 `main` is the current record.
 
 Lucerne (`unilu`) passed the same live checks from GitHub Actions on 11 December 2026.
+
+Bern (`unibe`) passed the same live checks from GitHub Actions on 11 December 2026: semester
+list, Ajax search and short-form details.

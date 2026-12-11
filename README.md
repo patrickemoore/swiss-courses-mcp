@@ -19,8 +19,9 @@ It uses public, read-only data only. No student login anywhere.
 | University of Fribourg (`unifr`) | unifr.ch timetable (HTML) | live |
 | University of Lucerne (`unilu`) | portal.unilu.ch Vorlesungsverzeichnis (HTML) | live |
 | University of Neuchâtel (`unine`) | Published study plans (HTML), indexed daily | daily |
+| University of Bern (`unibe`) | KSL public course search (Wicket HTML) | live |
 
-Bern, UNIL and HSG are planned or blocked; see
+UNIL and HSG are blocked; see
 [docs/universities.md](docs/universities.md).
 
 ## Tools

@@ -4,6 +4,7 @@ from swiss_courses_mcp.adapters.base import Adapter
 from swiss_courses_mcp.adapters.basel import BaselAdapter
 from swiss_courses_mcp.adapters.epfl import EPFLAdapter
 from swiss_courses_mcp.adapters.eth import ETHAdapter
+from swiss_courses_mcp.adapters.unibe import UnibeAdapter
 from swiss_courses_mcp.adapters.unifr import UnifrAdapter
 from swiss_courses_mcp.adapters.unige import UNIGEAdapter
 from swiss_courses_mcp.adapters.unilu import UniluAdapter
@@ -20,6 +21,7 @@ ADAPTER_TYPES: tuple[type[Adapter], ...] = (
     UNIGEAdapter,
     USIAdapter,
     UZHAdapter,
+    UnibeAdapter,
     UnifrAdapter,
     UniluAdapter,
     UnineAdapter,
