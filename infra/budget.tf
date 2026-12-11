@@ -41,3 +41,9 @@ resource "google_project_iam_member" "killswitch_billing" {
   role    = "roles/billing.projectManager"
   member  = "serviceAccount:${google_service_account.killswitch.email}"
 }
+
+resource "google_project_iam_member" "killswitch_events" {
+  project = var.project_id
+  role    = "roles/eventarc.eventReceiver"
+  member  = "serviceAccount:${google_service_account.killswitch.email}"
+}
