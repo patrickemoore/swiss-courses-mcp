@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#2563EB"/>
+<path d="M96 168 L256 104 L416 168 L256 232 Z" fill="#ffffff"/>
+<path d="M160 204 V300 C160 340 352 340 352 300 V204 L256 244 Z" fill="#ffffff" opacity="0.9"/>
+<rect x="398" y="168" width="14" height="110" rx="7" fill="#ffffff"/>
+<circle cx="405" cy="290" r="16" fill="#ffffff"/>
+<text x="256" y="430" text-anchor="middle" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="96" font-weight="700" fill="#ffffff">CH</text>
+</svg>

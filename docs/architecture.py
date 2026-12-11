@@ -1,92 +1,133 @@
-"""Draw docs/architecture.svg by hand on a fixed grid: python docs/architecture.py."""
+"""Draw docs/architecture.svg (and the 2x PNG) on the house grid: python docs/architecture.py."""
 
 import base64
+import re
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ICON = 64
-FONT = "font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' fill='#1f2328'"
+INK, ACCENT, MUTED, GROUP, BORDER = "#1B1F2A", "#2563EB", "#64748B", "#CBD5E1", "#E2E8F0"
+TEXT = "text-anchor='middle'"
+FONT = "font-family='Inter, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif'"
+WIDTH, HEIGHT, HALF = 1200, 470, 32
+COL = {i: 160 + 220 * i for i in range(5)}
+ROW = {0: 150, 1: 320}
 
-# name: (icon file, centre x, centre y, label lines)
+# name: (icon file, column, row, label, tech)
 NODES = {
-    "client": ("client.png", 110, 110, ["MCP client", "Claude, ChatGPT, …"]),
-    "run": ("cloud-run.png", 350, 110, ["swiss-courses-mcp", "Cloud Run, 0 to 1 instance"]),
-    "adapters": ("python.png", 590, 110, ["Adapters", "one per university"]),
-    "sites": ("catalogue.png", 830, 110, ["University", "catalogues (public)"]),
-    "registry": ("registry.png", 200, 330, ["Artifact Registry", "container images"]),
-    "budget": ("budget.png", 350, 330, ["Budget", "hard cap, 1 CHF"]),
-    "killswitch": ("functions.png", 500, 330, ["Kill switch", "detaches billing"]),
+    "client": ("client.svg", 0, 0, "MCP client", "Claude, ChatGPT, …"),
+    "run": ("cloud-run.png", 1, 0, "MCP server", "Cloud Run, 0 to 1"),
+    "adapters": ("python.png", 2, 0, "Adapters", "one per university"),
+    "sites": ("catalogue.svg", 4, 0, "Public catalogues", "HTML, JSON, OData"),
+    "registry": ("registry.png", 1, 1, "Images", "Artifact Registry"),
+    "budget": ("budget.png", 2, 1, "Budget", "hard cap, 1 CHF"),
+    "killswitch": ("functions.png", 3, 1, "Kill switch", "Cloud Functions"),
 }
-# (from, to, caption)
 ARROWS = [
     ("client", "run", "MCP over HTTP"),
-    ("run", "adapters", "in parallel"),
+    ("run", "adapters", ""),
     ("adapters", "sites", "1 req/s per host"),
 ]
+# (label, left column, right column, rows)
+GROUPS = [("Google Cloud project", 1, 3, (0, 1)), ("Universities", 4, 4, (0, 0))]
 
 
-def icon(name: str) -> str:
-    """Return one node: the inlined icon and its label lines."""
-    file, x, y, lines = NODES[name]
-    data = base64.b64encode((HERE / "icons" / file).read_bytes()).decode()
-    half = ICON // 2
-    out = [
-        (
-            f"<image x='{x - half}' y='{y - half}' width='{ICON}' height='{ICON}' "
-            f"href='data:image/png;base64,{data}'/>"
-        ),
-    ]
-    for i, line in enumerate(lines):
-        weight = "600" if i == 0 else "400"
-        size = 15 if i == 0 else 13
-        out.append(
-            f"<text x='{x}' y='{y + half + 24 + 18 * i}' text-anchor='middle' "
-            f"font-size='{size}' font-weight='{weight}' {FONT}>{line}</text>",
+def xy(name: str) -> tuple[int, int]:
+    """Centre of a node in pixels."""
+    _, col, row, *_ = NODES[name]
+    return COL[col], ROW[row]
+
+
+def image(file: str, x: int, y: int) -> str:
+    """Inline one icon: Lucide SVGs in ink, product PNGs as data URIs."""
+    box = f"x='{x - HALF}' y='{y - HALF}' width='{2 * HALF}' height='{2 * HALF}'"
+    if file.endswith(".svg"):
+        body = re.search(r"<svg[^>]*>(.*)</svg>", (HERE / "icons" / file).read_text(), re.DOTALL)
+        return (
+            f"<svg {box} viewBox='0 0 24 24' fill='none' stroke='{INK}' stroke-width='1.5' "
+            f"stroke-linecap='round' stroke-linejoin='round'>{body.group(1) if body else ''}</svg>"
         )
-    return "\n".join(out)
+    data = base64.b64encode((HERE / "icons" / file).read_bytes()).decode()
+    return f"<image {box} href='data:image/png;base64,{data}'/>"
+
+
+def node(name: str) -> str:
+    """One node: icon, a 14 px label 12 px below it and a muted tech line."""
+    file, _, _, label, tech = NODES[name]
+    x, y = xy(name)
+    top = y + HALF + 12 + 14
+    return (
+        f"{image(file, x, y)}\n<text x='{x}' y='{top}' {TEXT} font-size='14' "
+        f"font-weight='600' fill='{INK}' {FONT}>{label}</text>\n<text x='{x}' y='{top + 18}' "
+        f"{TEXT} font-size='12' fill='{MUTED}' {FONT}>{tech}</text>"
+    )
 
 
 def arrow(start: str, end: str, caption: str) -> str:
-    """Return a horizontal arrow between two nodes on the same row, captioned above."""
-    _, x1, y, _ = NODES[start]
-    _, x2, _, _ = NODES[end]
-    gap = ICON // 2 + 14
-    mid = (x1 + x2) // 2
+    """Draw a main-path arrow ending 10 px short of the icon, captioned above on white."""
+    (x1, y), (x2, _) = xy(start), xy(end)
+    a, b, mid, width = x1 + HALF + 10, x2 - HALF - 10, (x1 + x2) // 2, 7 * len(caption) + 12
+    line = (
+        f"<line x1='{a}' y1='{y}' x2='{b}' y2='{y}' stroke='{ACCENT}' stroke-width='2' "
+        "marker-end='url(#head)'/>"
+    )
+    if not caption:
+        return line
     return (
-        f"<line x1='{x1 + gap}' y1='{y}' x2='{x2 - gap}' y2='{y}' stroke='#57606a' "
-        f"stroke-width='2' marker-end='url(#head)'/>\n"
-        f"<text x='{mid}' y='{y - 12}' text-anchor='middle' font-size='12' {FONT}>{caption}</text>"
+        f"{line}\n<rect x='{mid - width // 2}' y='{y - 30}' width='{width}' height='18' "
+        f"fill='#FFFFFF'/>\n<text x='{mid}' y='{y - 17}' {TEXT} font-size='12' fill='{MUTED}' "
+        f"{FONT}>{caption}</text>"
     )
 
 
 def tree() -> str:
-    """Join the supporting services to the server with a plain tree connector."""
-    _, x, top, _ = NODES["run"]
-    xs = [NODES[name][1] for name in ("registry", "budget", "killswitch")]
-    start, bar, end = top + ICON // 2 + 50, 236, NODES["budget"][2] - ICON // 2 - 8
-    style = "stroke='#8c959f' stroke-width='2' fill='none'"
-    parts = [f"<line x1='{x}' y1='{start}' x2='{x}' y2='{bar}' {style}/>"]
-    parts.append(f"<line x1='{min(xs)}' y1='{bar}' x2='{max(xs)}' y2='{bar}' {style}/>")
-    parts += [f"<line x1='{cx}' y1='{bar}' x2='{cx}' y2='{end}' {style}/>" for cx in xs]
+    """Join the supporting services to the server with a plain muted tree connector."""
+    x, y = xy("run")
+    kids = [xy(name)[0] for name in ("registry", "budget", "killswitch")]
+    top, bar, low = y + HALF + 56, ROW[1] - HALF - 22, ROW[1] - HALF - 10
+    style = f"stroke='{MUTED}' stroke-width='2' fill='none'"
+    parts = [f"<path d='M{x},{top} V{bar} M{min(kids)},{bar} H{max(kids)}' {style}/>"]
+    parts += [f"<line x1='{k}' y1='{bar}' x2='{k}' y2='{low}' {style}/>" for k in kids]
     return "\n".join(parts)
 
 
-def svg() -> str:
-    """Assemble the whole drawing on a white rounded card."""
-    width, height = 940, 440
-    head = (
-        "<defs><marker id='head' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' "
-        "markerHeight='8' orient='auto'>"
-        "<path d='M0,0 L10,5 L0,10 z' fill='#57606a'/></marker></defs>"
-    )
-    body = [icon(name) for name in NODES] + [arrow(*a) for a in ARROWS] + [tree()]
+def group(label: str, left: int, right: int, rows: tuple[int, int]) -> str:
+    """Draw a dashed boundary box with its uppercase name top-left inside."""
+    x, y = COL[left] - 100, ROW[rows[0]] - HALF - 44
+    w, h = COL[right] - COL[left] + 200, ROW[rows[1]] - ROW[rows[0]] + 2 * HALF + 44 + 58
     return (
-        f"<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' "
-        f"viewBox='0 0 {width} {height}'>\n{head}\n"
-        f"<rect x='1' y='1' width='{width - 2}' height='{height - 2}' rx='18' fill='#ffffff' "
-        f"stroke='#d0d7de'/>\n" + "\n".join(body) + "\n</svg>\n"
+        f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='12' fill='none' stroke='{GROUP}' "
+        f"stroke-width='1.5' stroke-dasharray='6 4'/>\n<text x='{x + 14}' y='{y + 22}' "
+        f"font-size='12' fill='{MUTED}' letter-spacing='0.5' {FONT}>{label.upper()}</text>"
+    )
+
+
+def svg() -> str:
+    """Assemble the drawing on the white rounded card."""
+    head = (
+        "<defs><marker id='head' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' "
+        "markerHeight='6' orient='auto'>"
+        f"<path d='M0,0 L10,5 L0,10 z' fill='{ACCENT}'/></marker></defs>"
+    )
+    body = [group(*g) for g in GROUPS] + [node(n) for n in NODES] + [arrow(*a) for a in ARROWS]
+    return (
+        f"<svg xmlns='http://www.w3.org/2000/svg' width='{WIDTH}' height='{HEIGHT}' "
+        f"viewBox='0 0 {WIDTH} {HEIGHT}'>\n{head}\n<rect x='0.5' y='0.5' width='{WIDTH - 1}' "
+        f"height='{HEIGHT - 1}' rx='16' fill='#FFFFFF' stroke='{BORDER}'/>\n"
+        + "\n".join([*body, tree()])
+        + "\n</svg>\n"
     )
 
 
 if __name__ == "__main__":
     (HERE / "architecture.svg").write_text(svg(), encoding="utf-8")
+    png = [
+        "uvx",
+        "cairosvg",
+        str(HERE / "architecture.svg"),
+        "-s",
+        "2",
+        "-o",
+        str(HERE / "architecture.png"),
+    ]
+    subprocess.run(png, check=True)  # noqa: S603 - fixed command, documented tool

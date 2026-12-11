@@ -1,14 +1,36 @@
-# swiss-courses-mcp
+# Swiss Course Catalogues
 
-An MCP server that searches the course catalogues of Swiss universities, live. Ask Claude
-(or ChatGPT, or any MCP client) "which universities teach machine learning in English this
-fall?" and it queries each university's own public catalogue at that moment.
+![Swiss Course Catalogues: a map of Switzerland with the 17 universities whose course catalogues it searches](docs/hero.png)
 
-It uses public, read-only data only. No student login anywhere.
+[![CI](https://github.com/patrickemoore/swiss-courses-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/patrickemoore/swiss-courses-mcp/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/patrickemoore/swiss-courses-mcp/branch/main/graph/badge.svg)](https://codecov.io/gh/patrickemoore/swiss-courses-mcp)
+[![Licence](https://img.shields.io/github/license/patrickemoore/swiss-courses-mcp)](LICENSE)
+
+An MCP server that searches the public course catalogues of Swiss universities live, so Claude,
+ChatGPT or any MCP client can answer "which universities teach machine learning in English this
+fall?" from each university's own catalogue.
+
+![Architecture](docs/architecture.svg)
+
+## What it does
+
+| Tool | Returns | Read-only |
+| --- | --- | --- |
+| `list_universities` | Covered universities, capabilities, freshness, optional live health check | yes |
+| `list_semesters` | Semesters one catalogue offers, with native codes | yes |
+| `search_courses` | Matching courses across universities, plus per-university errors | yes |
+| `get_course` | Full details of one course, fetched live | yes |
+| `list_programmes` | Programme tree where the catalogue publishes one (Basel) | yes |
+| `search` | ChatGPT-style search: ids, titles and links for the current semester | yes |
+| `fetch` | ChatGPT-style fetch: one course as a document | yes |
+
+
+Semesters are written `2026-fall` or `2027-spring` (`HS26` and `FS27` work too). Every course
+keeps its native code and links to its page in the source catalogue. Each adapter maps one
+catalogue onto a shared schema; `search_courses` asks them in parallel, and a broken site only
+shows up under `errors`.
 
 ## Coverage
-
-![Map of Switzerland showing the 17 covered universities and the 7 that are blocked for now](docs/map/coverage.svg)
 
 | University | Source | Freshness |
 | --- | --- | --- |
@@ -30,42 +52,28 @@ It uses public, read-only data only. No student login anywhere.
 | OST Eastern Switzerland UAS (`ost`) | studien.ost.ch module overview (HTML, cached daily) and per-module JSON | daily |
 | SUPSI (`supsi`) | Module cards on supsi.ch programme pages (HTML), indexed daily; module pages live | daily |
 
+
 UNIL, ZHAW, HSG, HSLU, FHGR, PH Zürich and the Graduate Institute are blocked for now; see
 [docs/universities.md](docs/universities.md).
 
-## Tools
+## Demo
 
-| Tool | Returns | Read-only |
-| --- | --- | --- |
-| `list_universities` | Covered universities, capabilities, freshness, optional live health check | yes |
-| `list_semesters` | Semesters one catalogue offers, with native codes | yes |
-| `search_courses` | Matching courses across universities, plus per-university errors | yes |
-| `get_course` | Full details of one course, fetched live | yes |
-| `list_programmes` | Programme tree where the catalogue publishes one (Basel) | yes |
-| `search` | ChatGPT-style search: ids, titles and links for the current semester | yes |
-| `fetch` | ChatGPT-style fetch: one course as a document | yes |
+The hosted instance needs no account or install:
+[add it to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Swiss%20Course%20Catalogues&connectorUrl=https%3A%2F%2Fswiss-courses-mcp-53157431770.europe-west1.run.app%2Fmcp),
+or add `https://swiss-courses-mcp-53157431770.europe-west1.run.app/mcp` as a remote MCP server in any client. Then ask, for example:
 
-Semesters are written `2026-fall` or `2027-spring` (`HS26` and `FS27` work too). Every
-course keeps its native code and links to its page in the source catalogue.
+- "Which Swiss universities teach machine learning in English in fall 2026?"
+- "Compare the introductory statistics courses at UZH, Basel and Bern this spring."
+- "Show me the full description and ECTS of EPFL's course on computer vision."
 
-## How it works
+It scales to zero behind a hard spending cap, so the first call after a quiet spell takes a few seconds.
+It is listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.patrickemoore/swiss-courses-mcp)
+as `io.github.patrickemoore/swiss-courses-mcp`.
 
-![Architecture: an MCP client calls the server on Cloud Run, which queries one adapter per university in parallel against the public catalogues. Artifact Registry, a 1 CHF budget and a billing kill switch sit under the server.](docs/architecture.svg)
+## Setup
 
-Each adapter maps its catalogue onto one schema (`Course`, `Semester`, `Programme`).
-`search_courses` asks the selected adapters in parallel and merges the answers; a broken
-site only shows up as an entry under `errors`. Design notes: [docs/design.md](docs/design.md).
-
-## Quick start
-
-The hosted instance needs no install: add `https://swiss-courses-mcp-53157431770.europe-west1.run.app/mcp`
-as a remote MCP connector (Claude: Settings → Connectors → Add custom connector). It is listed in the
-[official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.patrickemoore/swiss-courses-mcp)
-as `io.github.patrickemoore/swiss-courses-mcp`. It scales to zero and
-sits behind a hard spending cap, so the first call after a quiet spell takes a few seconds.
-
-To run it locally instead, you need [uv](https://docs.astral.sh/uv/). Add this to your MCP client's configuration
-(Claude Desktop: Settings → Developer → Edit Config):
+To run it locally you need [uv](https://docs.astral.sh/uv/). Add this to your MCP client's
+configuration (Claude Desktop: Settings, Developer, Edit Config):
 
 ```json
 {
@@ -78,39 +86,40 @@ To run it locally instead, you need [uv](https://docs.astral.sh/uv/). Add this t
 }
 ```
 
-To host it over streamable HTTP (for remote connectors; the public instance runs on Cloud Run, see [docs/deploy.md](docs/deploy.md)):
-
-```bash
-docker build -t swiss-courses-mcp .
-docker run -p 8080:8080 swiss-courses-mcp      # serves http://localhost:8080/mcp
-```
+To host it over streamable HTTP: `docker build -t swiss-courses-mcp .` then
+`docker run -p 8080:8080 swiss-courses-mcp` serves `http://localhost:8080/mcp`. The public
+instance runs on Cloud Run: [docs/deploy.md](docs/deploy.md).
 
 ## Checking that it works
 
 ```bash
-uv sync
+uv sync --frozen
 uv run pytest                # unit and end-to-end tests on recorded responses
 uv run pytest -m live        # hits the real catalogues (needs open internet)
 ```
 
-CI runs the first on Linux, macOS and Windows on every push, and the live check on every push and daily (it reports but does not gate).
-What has been verified against the real sites, and when: [docs/verification.md](docs/verification.md).
+CI runs the tests on Linux, macOS and Windows on every push, and the live check daily.
+What has been verified against the real sites: [docs/verification.md](docs/verification.md).
 
-## Being a good citizen
+## Rules it follows
 
+- Public, read-only data only. No login anywhere, and every tool is marked read-only.
 - Responses are cached (searches 1 h, course details 6 h, semester lists 24 h).
-- At most one request per second per host.
-- The User-Agent names this project and links its issue tracker; set
-  `SWISS_COURSES_CONTACT` to your own address when you run a public instance.
+- At most one request per second per host, with a User-Agent that names the project.
+- Sites that block automated clients stay blocked; it never works around them.
 
-## Development
+## Docs
 
-See [docs/development.md](docs/development.md) for the layout, the CI gates and how to add
-a university.
+[Design](docs/design.md), [universities](docs/universities.md), [deployment](docs/deploy.md),
+[cost](docs/cost.md), [development](docs/development.md) and [contributing](CONTRIBUTING.md).
 
 ## Disclaimer
 
 This is an unofficial, independent project, not affiliated with or endorsed by any of the
-universities or by vvzapi.ch. Catalogue data belongs to the universities and may be
-incomplete or out of date; check the official page before you rely on it. Provided as is,
-under the Apache-2.0 licence. More in [docs/disclaimer.md](docs/disclaimer.md).
+universities. Catalogue data belongs to them and may be incomplete or out of date, so check
+the official page before you rely on it. You are responsible for using it within each
+catalogue's terms. More in [docs/disclaimer.md](docs/disclaimer.md).
+
+## Licence
+
+[Apache-2.0](LICENSE).

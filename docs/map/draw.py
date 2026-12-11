@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 WIDTH, HEIGHT, SCALE = 940, 640, 255
 LON0, LAT0, PAD = 5.95, 47.82, 40
-COLOURS = {"covered": "#c8102e", "local": "#d97706", "blocked": "#8c959f"}
+COLOURS = {"covered": "#2563EB", "local": "#EA580C", "blocked": "#64748B"}
 LEGEND = {
     "covered": "Covered",
     "local": "Covered, but its site blocks cloud hosts (works locally)",
@@ -19,7 +19,7 @@ LEGEND = {
 }
 SOURCE = "Boundaries: Federal Statistical Office (FSO), GEOSTAT"
 HALO = "stroke='#ffffff' stroke-width='3' paint-order='stroke' stroke-linejoin='round'"
-FONT = "font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13'"
+FONT = "font-family='Inter, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif' font-size='13'"
 SMALL = FONT.replace("font-size='13'", "font-size='11'")
 Place = dict[str, object]
 
@@ -66,9 +66,9 @@ def legend() -> str:
     for i, (status, text) in enumerate(LEGEND.items()):
         y = HEIGHT - 82 + 22 * i
         out.append(f"<circle cx='{PAD + 6}' cy='{y - 4}' r='5' fill='{COLOURS[status]}'/>")
-        out.append(f"<text x='{PAD + 18}' y='{y}' fill='#1f2328' {FONT}>{text}</text>")
+        out.append(f"<text x='{PAD + 18}' y='{y}' fill='#1B1F2A' {FONT}>{text}</text>")
     out.append(
-        f"<text x='{WIDTH - 20}' y='{HEIGHT - 16}' text-anchor='end' fill='#57606a' "
+        f"<text x='{WIDTH - 20}' y='{HEIGHT - 16}' text-anchor='end' fill='#64748B' "
         f"{SMALL}>{SOURCE}</text>"
     )
     return "\n".join(out)
@@ -79,16 +79,16 @@ def svg() -> str:
     shapes = json.loads((HERE / "switzerland.json").read_text(encoding="utf-8"))
     places = json.loads((HERE / "places.json").read_text(encoding="utf-8"))
     body = [
-        f"<path d='{path(shapes['cantons'])}' fill='#f6f8fa' stroke='#d0d7de' stroke-width='0.8'/>",
+        f"<path d='{path(shapes['cantons'])}' fill='#f6f8fa' stroke='#E2E8F0' stroke-width='0.8'/>",
         f"<path d='{path(shapes['lakes'])}' fill='#cfe3f5'/>",
-        f"<path d='{path(shapes['country'])}' fill='none' stroke='#57606a' stroke-width='1.5'/>",
+        f"<path d='{path(shapes['country'])}' fill='none' stroke='#64748B' stroke-width='1.5'/>",
         *(place(p) for p in places),
         legend(),
     ]
     size = f"width='{WIDTH}' height='{HEIGHT}' viewBox='0 0 {WIDTH} {HEIGHT}'"
     card = f"<rect x='1' y='1' width='{WIDTH - 2}' height='{HEIGHT - 2}' rx='18' fill='#fff' "
     return (
-        f"<svg xmlns='http://www.w3.org/2000/svg' {size}>\n{card}stroke='#d0d7de'/>\n"
+        f"<svg xmlns='http://www.w3.org/2000/svg' {size}>\n{card}stroke='#E2E8F0'/>\n"
         + "\n".join(body)
         + "\n</svg>\n"
     )
