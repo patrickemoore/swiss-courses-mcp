@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+  schedule:
+    - cron: "17 5 * * *" # daily live check of every adapter
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  lint:
+    name: Lint, types, limits
+    runs-on: ubuntu-latest
+    steps:
+      - &checkout
+        name: Check out
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
+          git checkout -q "$GITHUB_SHA"
+      - &uv
+        name: Install uv and dependencies
+        shell: bash
+        run: |
+          python3 -m pip install -q "uv==${UV_VERSION}" || python -m pip install -q "uv==${UV_VERSION}"
+          uv sync --locked
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy src tests scripts --exclude scripts/vulture_whitelist.py
+      - run: uv run python scripts/check_limits.py
+      - run: uv run vulture
+      - run: uv run deptry src
+
+  commits:
+    name: Commit authorship
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - name: Commits are Patrick's, with no AI credit
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then base="$BEFORE"; else base="$(git merge-base origin/main HEAD)"; fi
+          git cat-file -e "$base" 2>/dev/null || base=""
+          scripts/check_commits.sh "${base:+$base..}HEAD"
+
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - *checkout
+      - *uv
+      - name: Unit and end-to-end tests with branch coverage
+        shell: bash
+        run: uv run pytest --cov --cov-report=term-missing -m "not live"
+
+  container:
+    name: Container build and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - run: docker build -t swiss-courses-mcp .
+      - run: docker run --rm swiss-courses-mcp --version
+
+  live:
+    name: Live check against the real catalogues
+    if: github.event_name == 'schedule' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *uv
+      - run: uv run pytest -m live -v -p no:cacheprovider
+
+  checks:
+    name: All checks
+    if: always()
+    needs: [lint, commits, test, container]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every required job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = "success" ] || exit 1; done

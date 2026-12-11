@@ -1,0 +1,81 @@
+[project]
+name = "swiss-courses-mcp"
+version = "0.1.0"
+description = "MCP server that searches Swiss university course catalogues live."
+authors = [{ name = "Patrick Moore" }]
+readme = "README.md"
+license = "Apache-2.0"
+keywords = ["mcp", "model-context-protocol", "university", "courses", "switzerland"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2.3.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+swiss-courses-mcp = "swiss_courses_mcp.cli:main"
+
+[project.urls]
+Repository = "https://github.com/patrickemoore/swiss-courses-mcp"
+Issues = "https://github.com/patrickemoore/swiss-courses-mcp/issues"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "deptry>=0.25.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.7",
+    "vulture>=2.16",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["scripts/vulture_whitelist.py"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["D203", "D213", "COM812", "ISC001", "CPY001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "PLR2004", "ANN", "SLF001", "INP001"]
+"scripts/**" = ["INP001", "T201"]
+
+[tool.mypy]
+strict = true
+exclude = ["scripts/vulture_whitelist.py"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["live: hits real university endpoints (run only in the live workflow)"]
+
+[tool.coverage.run]
+branch = true
+source = ["swiss_courses_mcp"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:", "@overload", "raise NotImplementedError"]
+
+[tool.vulture]
+paths = ["src", "scripts/vulture_whitelist.py"]
+min_confidence = 60
+ignore_decorators = ["@tool"]
+

@@ -1,0 +1,13 @@
+"""The list of adapters the server ships with."""
+
+from swiss_courses_mcp.adapters.base import Adapter
+from swiss_courses_mcp.adapters.unige import UNIGEAdapter
+from swiss_courses_mcp.adapters.uzh import UZHAdapter
+from swiss_courses_mcp.core.http import Fetcher
+
+ADAPTER_TYPES: tuple[type[Adapter], ...] = (UZHAdapter, UNIGEAdapter)
+
+
+def build_adapters(fetcher: Fetcher) -> list[Adapter]:
+    """Instantiate every adapter around one shared fetcher."""
+    return [adapter_type(fetcher) for adapter_type in ADAPTER_TYPES]
