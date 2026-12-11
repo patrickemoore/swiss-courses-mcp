@@ -4,6 +4,8 @@ The public instance runs on Google Cloud Run in its own project, managed with Op
 (`infra/`). CI deploys every commit on `main` once all checks pass. Nothing is deployed from
 a laptop and no service-account keys exist.
 
+Live endpoint: `https://swiss-courses-mcp-53157431770.europe-west1.run.app/mcp`.
+
 ## Pieces
 | Piece | Where | Notes |
 | --- | --- | --- |
