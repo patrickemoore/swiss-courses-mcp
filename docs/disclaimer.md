@@ -3,7 +3,7 @@
 **Unofficial.** swiss-courses-mcp is an independent, personal project. It is not affiliated
 with, endorsed by, or supported by the University of Zurich, ETH Zurich, the University of
 Geneva, the University of Basel, the Università della Svizzera italiana, the University of
-Fribourg, any other Swiss university, vvzapi.ch, Anthropic, OpenAI or any of their partners.
+Fribourg, the University of Neuchâtel, any other Swiss university, vvzapi.ch, Anthropic, OpenAI or any of their partners.
 
 **No warranty.** The software is provided "as is", without warranty of any kind, as set out
 in the Apache-2.0 licence. Use it at your own risk. The authors are not liable for any damage,

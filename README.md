@@ -17,8 +17,9 @@ It uses public, read-only data only. No student login anywhere.
 | USI (`usi`) | search.usi.ch (HTML); blocked from cloud hosts by Cloudflare, works locally | live |
 | University of Fribourg (`unifr`) | unifr.ch timetable (HTML) | live |
 | University of Lucerne (`unilu`) | portal.unilu.ch Vorlesungsverzeichnis (HTML) | live |
+| University of Neuchâtel (`unine`) | Published study plans (HTML), indexed daily | daily |
 
-EPFL, Bern, Neuchâtel, UNIL and HSG are planned or blocked; see
+EPFL, Bern, UNIL and HSG are planned or blocked; see
 [docs/universities.md](docs/universities.md).
 
 ## Tools

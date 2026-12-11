@@ -11,12 +11,19 @@ Status as of 11 December 2026. "Endpoint" is what the adapter calls.
 | `usi` | USI | `search.usi.ch/en/courses?q=`, `/en/courses/{id}` | yes | yes | No semester list; semesters computed from the calendar. Cloudflare answers 403 to cloud/data-centre IPs, so it works locally but not from a hosted instance |
 | `unifr` | Fribourg | POST `connector.php?action=getlist` (`texte`, `page`, `semestres`); `course.html?show=` | yes | yes | First result page only (12 hits); type and language come back in French |
 | `unilu` | Lucerne | `search?Titel=&Semester=HS26`, `details?code=HS261041` | yes | yes | The WebForms portal also answers these bookmarkable GETs (cookie set on first redirect). Title search only, all hits on one page; semesters it doesn't list are not queried, since it would ignore them |
+| `unine` | Neuchâtel | WordPress `wp-json/wp/v2/pages` (embedded plan iframes), then `desc_data/plans{year}/plan_{id}_{year}.html` | yes | yes | No search upstream: a daily in-memory index of the current year's 73 study plans (one request each at 1/s, so the first search after a restart answers "still being built" for about a minute). Details come from the index; the full description is the linked PDF |
 
 ## Not yet covered
 - **EPFL.** The official `people.epfl.ch/cgi-bin/getCours` feed is keyed by unit, teacher or
   section, so search needs a daily index built by walking sections. Planned next.
-- **Bern** (KSL, Apache Wicket), **Neuchâtel** (Pidho, no
-  free-text search) and **UNIL** (SylviaAcad behind an F5 bot-defence script): stateful or
-  protected. Each is built only after a server-side test shows it is reachable.
+- **Bern** (KSL, Apache Wicket): stateful. Built only after a server-side test shows it is
+  reachable.
+- **UNIL.** SylviaAcad (`applicationspub.unil.ch/.../Ud/recherche.php`, `ficheCours.php`) sits
+  behind F5 BIG-IP bot defence. Tested from a GitHub runner on 11 Dec 2026: requests with our
+  honest User-Agent get the connection reset, and a browser User-Agent only gets the `TSPD`
+  JavaScript challenge. We won't solve or evade the challenge, so UNIL waits for an official
+  feed or an allow-listing of the project's User-Agent.
+- Neuchâtel's Pidho timetable (`planif.unine.ch`) is a JSF app with view state; the adapter
+  uses the static study plans instead, so rooms and times aren't included.
 - **HSG.** Its catalogue API answers anonymous calls with 403. We won't reuse the web app's
   token; the adapter waits for official API access.

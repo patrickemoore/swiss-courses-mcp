@@ -31,7 +31,8 @@ Decisions made while building, with the reasoning.
 `<uni>:<native>`, where native is whatever the source needs to fetch details again:
 UZH `2026-fall:50464762` (module id plus semester, since details are per semester), ETH the
 learning-unit id, UNIGE the teaching `resId` (`2026-223O341`), Basel the internal `id`
-parameter, USI the course number, Fribourg the `show` parameter.
+parameter, USI the course number, Fribourg the `show` parameter, Neuchâtel the course code
+(`5EN1014`).
 
 ## Politeness
 - Cache in memory: searches 1 h, details 6 h, semester lists 24 h.

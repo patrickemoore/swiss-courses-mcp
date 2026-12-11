@@ -29,6 +29,8 @@ async def test_search_then_details(adapter_type: type) -> None:
     adapter = adapter_type(Fetcher())
     if adapter.id in BLOCKED_FROM_CI:
         pytest.xfail(BLOCKED_FROM_CI[adapter.id])
+    if hasattr(adapter, "index"):  # adapters with a daily index answer only once it is built
+        await adapter.index.courses()
     query = SearchQuery(text="machine learning", semester=SEMESTER, limit=5)
     found = await adapter.search(query)
     assert found, f"{adapter.id}: no results"

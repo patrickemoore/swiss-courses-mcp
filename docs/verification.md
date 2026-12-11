@@ -27,6 +27,11 @@ The `live` job (`pytest -m live`) ran every adapter against the real sites:
 - **USI:** `search.usi.ch` sits behind Cloudflare, which answers 403 to the runner's data-centre
   IP. It works from a home connection (local stdio use) but not from a hosted instance. The
   live check marks it as an expected failure. We do not try to get around the block.
+- **Neuchâtel:** `www10.unine.ch` answered the WordPress pages API (139 pages embedding 73 current
+  study plans, plus a few dead links to past years) and the plan HTML (`plan_344_2026-2027.html`, ISO-8859-1) with status 200.
+- **UNIL:** `applicationspub.unil.ch` reset the connection for every request with the project's
+  User-Agent; with a browser User-Agent it served only the F5 `TSPD` JavaScript challenge. No
+  adapter until UNIL offers a reachable feed.
 
 The job runs on every push and daily, and writes one annotation per check, so the latest run on
 `main` is the current record.
