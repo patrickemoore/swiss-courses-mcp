@@ -1,0 +1,9 @@
+[
+ {"name": "zhdk-home.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis", "method": "GET"},
+ {"name": "zhdk-search-fall.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&search=Klang", "method": "GET"},
+ {"name": "zhdk-search-spring.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266847&search=Licht", "method": "GET"},
+ {"name": "zhdk-search-empty.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&search=qqxxzzyy", "method": "GET"},
+ {"name": "zhdk-detail.html", "url": "https://intern.zhdk.ch/?vorlesungsverzeichnis&semester_id=266846&course_id=319942", "method": "GET"},
+ {"name": "zhaw-evento-home.html", "url": "https://eventoweb.zhaw.ch/", "method": "GET"},
+ {"name": "zhaw-evento-detail.html", "url": "https://eventoweb.zhaw.ch/Evt_Pages/Brn_ModulDetailAZ.aspx?node=c594e3e5-cd9a-4204-9a61-de1e43ccb7b0&IDAnlass=1926790", "method": "GET"}
+]
