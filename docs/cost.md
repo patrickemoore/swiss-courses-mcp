@@ -14,11 +14,11 @@ requests a month):
 | Egress to the universities' sites | Ingress to Google is free; responses to clients are small | 0 |
 
 ## Hard limit
-A budget of 5 (in the billing account's currency) publishes every cost update to Pub/Sub. The
+A budget of 1 (in the billing account's currency) publishes every cost update to Pub/Sub. The
 `budget-killswitch` function detaches billing from the project once actual cost reaches the
 budget, which stops every paid service in it. It does not touch any other project.
 
 Residual risk: Google reports cost with a delay of several hours, so spending can pass the budget
 before the function runs. With one instance at most, request-based CPU and no paid dependencies,
-that overshoot is bounded to a few francs even under abuse. Detaching billing is reversible:
+that overshoot is bounded to about a franc even under abuse. Detaching billing is reversible:
 re-link the billing account in the console and redeploy.

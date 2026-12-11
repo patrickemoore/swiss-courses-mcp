@@ -22,7 +22,7 @@ variable "image" {
 variable "budget_amount" {
   description = "Monthly budget in the billing account's currency. Reaching it detaches billing."
   type        = number
-  default     = 5
+  default     = 1
 }
 
 variable "contact" {
@@ -32,7 +32,7 @@ variable "contact" {
 }
 
 variable "public" {
-  description = "Grant allUsers the invoker role (needs an org-policy exception for allUsers)."
+  description = "Grant allUsers the invoker role (needs domain-restricted sharing lifted for the project)."
   type        = bool
-  default     = false
+  default     = true
 }

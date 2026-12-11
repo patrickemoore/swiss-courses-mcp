@@ -147,11 +147,11 @@ jobs:
         run: |
           tofu -chdir=infra apply -input=false -auto-approve -var-file=config.tfvars -var "image=${IMAGE}"
           echo "URL=$(tofu -chdir=infra output -raw url)" >> "$GITHUB_ENV"
-          echo "PUBLIC=$(grep -Eq '^public *= *true' infra/config.tfvars && echo 1)" >> "$GITHUB_ENV"
+          echo "PUBLIC=$(tofu -chdir=infra output -raw public)" >> "$GITHUB_ENV"
       - name: Smoke test the live endpoint
         if: steps.ready.outputs.go
         run: |
-          if [ -n "$PUBLIC" ]; then scripts/smoke_test.sh "${URL}/mcp"; else
+          if [ "$PUBLIC" = true ]; then scripts/smoke_test.sh "${URL}/mcp"; else
             code="$(curl -s -o /dev/null -w '%{http_code}' -X POST "${URL}/mcp")"
             echo "::notice::Deployed privately (public=false); unauthenticated call answered ${code}"
           fi
