@@ -14,5 +14,9 @@ def pytest_runtest_makereport(item: pytest.Item) -> Generator[None, Any, None]:
     if report.when != "call" or not os.environ.get("GITHUB_ACTIONS"):
         return
     level = "notice" if report.passed else "error"
-    detail = str(report.longrepr).strip().splitlines()[-1][:300] if report.failed else "ok"
+    crash = getattr(report.longrepr, "reprcrash", None)
+    detail = (
+        (getattr(crash, "message", "") or str(report.longrepr))[:400] if report.failed else "ok"
+    )
+    detail = detail.replace("\n", " ")
     print(f"\n::{level} title={item.name}::{detail}")  # noqa: T201
