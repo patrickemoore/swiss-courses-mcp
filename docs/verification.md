@@ -15,6 +15,8 @@ What has run against the real catalogues, and how to repeat it.
 - **USI:** `?q=machine+learning`: 14 course links; `/en/courses/35278363` works without the slug.
 - **Fribourg:** `connector.php?action=getlist` with `texte=machine learning` returned 12 teasers;
   adding `semestres=255` restricted them to spring 2027. `course.html?show=132257` parsed.
+- **Lucerne:** `portal.unilu.ch/search?Titel=machine learning&Semester=HS26` returned 3 rows;
+  `details?code=HS261041` parsed. Without cookies the portal redirects once to set one.
 
 The fixtures in `tests/fixtures/` are trimmed copies of these responses with placeholder names.
 
@@ -28,3 +30,5 @@ The `live` job (`pytest -m live`) ran every adapter against the real sites:
 
 The job runs on every push and daily, and writes one annotation per check, so the latest run on
 `main` is the current record.
+
+Lucerne (`unilu`) passed the same live checks from GitHub Actions on 11 December 2026.
