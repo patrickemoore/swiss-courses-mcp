@@ -1,0 +1,28 @@
+name: Capture
+
+# Records live responses for fixtures and endpoint research: push a branch that adds
+# capture/requests.json and read the results back as check runs (see scripts/capture.py).
+on:
+  push:
+    branches-ignore: [main]
+    paths: [capture/requests.json]
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  capture:
+    name: Capture responses
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --no-checkout "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Fetch and publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/capture.py
