@@ -1,0 +1,141 @@
+{
+ "id": 41612,
+ "kuerzel": "M_MALEA",
+ "bezeichnung": "Machine Learning (WING)",
+ "kreditpunkte": 4,
+ "lernziele": "<p>\"K&uuml;nstliche Intelligenz\" ist derzeit ein dynamisches Gebiet, dem eine hohe Auswirkung auf fast alle<br />Lebensbereiche und insbesondere Branchen der Wirtschaft zugesprochen wird. Von mehr praktischer<br />Relevanz ist das Teilgebiet Machine Learning- jene Disziplin, in ...</p>",
+ "semesterBewertung": "Note von 1 - 6",
+ "sprache": "de-CH",
+ "zustand": "aktiviert",
+ "kurse": [
+  {
+   "id": 41613,
+   "kuerzel": "MALEA",
+   "bezeichnung": "Machine Learning (WING)",
+   "lernziele": "<p>Fachkompetenzen:</p>\n<p>Die Teilnehmenden k&ouml;nnen:<br />&bull; Das methodische Vorgehen bei Machine Learning/Knowledge Discovery in Databases (KDD-) Projekten aus eigener Erfahrung erkl&auml;ren.<br />&bull; in allen Phasen eines KDD-Projekts Entscheidungsoptionen nennen ...</p>",
+   "planinhalt": "<p>Die Durchf&uuml;hrung von Machine Learning bzw. KDD-Projekte erfordert nebst fachlichem Wissens und Programmierf&auml;higkeiten mit Data Mining-Werkzeugen insbesondere die F&auml;higkeit, in einem l&auml;ngeren Entwicklungsprozess laufend datenbasiert Kleinstentscheide zu ...</p>",
+   "bibliographie": "<p>Pflichtliteratur wie Skript, B&uuml;cher:</p>\n<p>Aur&eacute;lien G&eacute;ron, Praxiseinstieg Machine Learning mit Scikit-Learn, Keras und Tensorflow, O'Reilly, 2020</p>\n<p>&nbsp;</p>\n<p>Weiterf&uuml;hrende Literatur (Empfehlung an Studierende)</p>\n<p>Annalyn Ng, Kenneth Soo, ...</p>",
+   "kurselemente": [
+    {
+     "id": 41614,
+     "art": "Vorlesung",
+     "anzLektionen": 2,
+     "maxTeilnehmer": 108,
+     "harteGrenze": true
+    },
+    {
+     "id": 41615,
+     "art": "Praktikum",
+     "anzLektionen": 2,
+     "maxTeilnehmer": 18,
+     "harteGrenze": true
+    }
+   ],
+   "uebersetzungen": [
+    {
+     "id": 3701,
+     "bezeichnung": "Machine Learning (WING)"
+    },
+    {
+     "id": 3702,
+     "bezeichnung": "Machine Learning"
+    }
+   ]
+  }
+ ],
+ "zuordnungen": [
+  {
+   "id": 10129,
+   "bezeichnung": "Wirtschaftsingenieurwesen",
+   "kuerzel": "WING",
+   "url": "allStudies/10129_WING.json",
+   "typ": "Standard",
+   "istAbschlussArbeit": false,
+   "istPflichtmodul": false,
+   "semEmpfehlung": 6
+  },
+  {
+   "id": 10151,
+   "bezeichnung": "Wirtschaftsingenieurwesen",
+   "kuerzel": "WING",
+   "url": "allStudies/10151_WING.json",
+   "typ": "Standard",
+   "istAbschlussArbeit": false,
+   "istPflichtmodul": false,
+   "semEmpfehlung": 6
+  },
+  {
+   "id": 10169,
+   "bezeichnung": "Wirtschaftsingenieurwesen",
+   "kuerzel": "WING",
+   "url": "allStudies/10169_WING.json",
+   "typ": "Standard",
+   "istAbschlussArbeit": false,
+   "istPflichtmodul": false,
+   "semEmpfehlung": 6
+  }
+ ],
+ "dozenten": [
+  {
+   "id": 87941,
+   "name": "Example",
+   "vorname": "Bo"
+  }
+ ],
+ "empfehlungen": [
+  {
+   "id": 39221,
+   "kuerzel": "M_MATH1",
+   "bezeichnung": "Mathematik 1",
+   "url": "allModules/39221_M_MATH1.json"
+  },
+  {
+   "id": 39243,
+   "kuerzel": "M_MATH2",
+   "bezeichnung": "Mathematik 2 ",
+   "url": "allModules/39243_M_MATH2.json"
+  },
+  {
+   "id": 41950,
+   "kuerzel": "M_STATI",
+   "bezeichnung": "Statistik",
+   "url": "allModules/41950_M_STATI.json"
+  }
+ ],
+ "voraussetzungen": [
+  {
+   "id": 40020,
+   "kuerzel": "M_APROG",
+   "bezeichnung": "Angewandte Programmierung",
+   "url": "allModules/40020_M_APROG.json"
+  }
+ ],
+ "orte": [
+  {
+   "id": 13,
+   "kuerzel": "SG_SG",
+   "bezeichnung": "St. Gallen (Standard)",
+   "ort": "St. Gallen"
+  }
+ ],
+ "uebersetzungen": [
+  {
+   "id": 3701,
+   "sprache": "de-CH",
+   "bezeichnung": "Machine Learning (WING)"
+  },
+  {
+   "id": 3702,
+   "sprache": "en-US",
+   "bezeichnung": "Machine Learning (WING)"
+  }
+ ],
+ "skriptAblageLink": "https://moodle.ost.ch",
+ "durchfuehrungen": {
+  "count": 1,
+  "beginJahr": 2026,
+  "beginSemester": "FS",
+  "endJahr": 2027,
+  "endSemester": "FS"
+ }
+}
