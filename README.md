@@ -8,6 +8,8 @@ It uses public, read-only data only. No student login anywhere.
 
 ## Coverage
 
+![Map of Switzerland showing the 17 covered universities and the 7 that are blocked for now](docs/map/coverage.svg)
+
 | University | Source | Freshness |
 | --- | --- | --- |
 | University of Zurich (`uzh`) | Anonymous OData API behind courses.uzh.ch | live |

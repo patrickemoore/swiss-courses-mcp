@@ -1,0 +1,265 @@
+[
+ {
+  "city": "Zurich",
+  "lon": 8.548,
+  "lat": 47.374,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "UZH",
+    "status": "covered",
+    "id": "uzh"
+   },
+   {
+    "name": "ETH Zurich",
+    "status": "covered",
+    "id": "eth"
+   },
+   {
+    "name": "ZHdK",
+    "status": "covered",
+    "id": "zhdk"
+   },
+   {
+    "name": "PH Zürich",
+    "status": "blocked"
+   }
+  ]
+ },
+ {
+  "city": "Winterthur",
+  "lon": 8.729,
+  "lat": 47.497,
+  "dx": 12,
+  "dy": 0,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "ZHAW",
+    "status": "blocked"
+   }
+  ]
+ },
+ {
+  "city": "St. Gallen",
+  "lon": 9.374,
+  "lat": 47.423,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "OST",
+    "status": "covered",
+    "id": "ost"
+   },
+   {
+    "name": "HSG",
+    "status": "blocked"
+   }
+  ]
+ },
+ {
+  "city": "Chur",
+  "lon": 9.532,
+  "lat": 46.849,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "FHGR",
+    "status": "blocked"
+   }
+  ]
+ },
+ {
+  "city": "Basel",
+  "lon": 7.584,
+  "lat": 47.558,
+  "dx": -12,
+  "dy": -2,
+  "anchor": "end",
+  "institutions": [
+   {
+    "name": "Basel",
+    "status": "covered",
+    "id": "unibas"
+   }
+  ]
+ },
+ {
+  "city": "Windisch",
+  "lon": 8.219,
+  "lat": 47.481,
+  "dx": 0,
+  "dy": 22,
+  "anchor": "middle",
+  "institutions": [
+   {
+    "name": "FHNW",
+    "status": "covered",
+    "id": "fhnw"
+   }
+  ]
+ },
+ {
+  "city": "Delémont",
+  "lon": 7.343,
+  "lat": 47.366,
+  "dx": -12,
+  "dy": 4,
+  "anchor": "end",
+  "institutions": [
+   {
+    "name": "HES-SO",
+    "status": "covered",
+    "id": "hesso"
+   }
+  ]
+ },
+ {
+  "city": "Lucerne",
+  "lon": 8.306,
+  "lat": 47.05,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "Lucerne",
+    "status": "covered",
+    "id": "unilu"
+   },
+   {
+    "name": "HSLU",
+    "status": "blocked"
+   }
+  ]
+ },
+ {
+  "city": "Bern",
+  "lon": 7.438,
+  "lat": 46.951,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "Bern",
+    "status": "covered",
+    "id": "unibe"
+   },
+   {
+    "name": "BFH",
+    "status": "covered",
+    "id": "bfh"
+   }
+  ]
+ },
+ {
+  "city": "Neuchâtel",
+  "lon": 6.931,
+  "lat": 46.993,
+  "dx": -12,
+  "dy": -8,
+  "anchor": "end",
+  "institutions": [
+   {
+    "name": "Neuchâtel",
+    "status": "covered",
+    "id": "unine"
+   }
+  ]
+ },
+ {
+  "city": "Fribourg",
+  "lon": 7.15,
+  "lat": 46.806,
+  "dx": -12,
+  "dy": 4,
+  "anchor": "end",
+  "institutions": [
+   {
+    "name": "Fribourg",
+    "status": "covered",
+    "id": "unifr"
+   }
+  ]
+ },
+ {
+  "city": "Lausanne",
+  "lon": 6.567,
+  "lat": 46.52,
+  "dx": -2,
+  "dy": -22,
+  "anchor": "end",
+  "institutions": [
+   {
+    "name": "EPFL",
+    "status": "covered",
+    "id": "epfl"
+   },
+   {
+    "name": "UNIL",
+    "status": "blocked"
+   }
+  ]
+ },
+ {
+  "city": "Geneva",
+  "lon": 6.146,
+  "lat": 46.199,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "Geneva",
+    "status": "covered",
+    "id": "unige"
+   },
+   {
+    "name": "Graduate Institute",
+    "status": "blocked"
+   }
+  ]
+ },
+ {
+  "city": "Brig",
+  "lon": 7.988,
+  "lat": 46.317,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "UniDistance",
+    "status": "covered",
+    "id": "unidistance"
+   }
+  ]
+ },
+ {
+  "city": "Lugano",
+  "lon": 8.94,
+  "lat": 46.02,
+  "dx": 12,
+  "dy": 4,
+  "anchor": "start",
+  "institutions": [
+   {
+    "name": "SUPSI",
+    "status": "covered",
+    "id": "supsi"
+   },
+   {
+    "name": "USI",
+    "status": "local",
+    "id": "usi"
+   }
+  ]
+ }
+]
