@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><ajax-response><component id="idaf" ><![CDATA[<form id="idaf" method="post" action="./veranstaltungen?4-1.-veranstaltungenForm">
+<p>Number of located courses: 77</p>
+<table id="EventsManagementTable" cellspacing="0" cellpadding="0">
+<thead>
+<tr>
+<th>&nbsp;</th>
+<th align="left" class="wicket_orderUp"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderById-orderByLink" id="idce">Root number</a></th>
+<th align="left" class="wicket_orderUp"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderBySemester-orderByLink" id="idd1">Semester</a></th>
+<th align="left" class="wicket_orderUp"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderByLFD-orderByLink" id="idd2">SN</a></th>
+<th align="left" class="wicket_orderUp"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderByTyp-orderByLink" id="idd0">Type</a></th>
+<th align="left" class="wicket_orderNone"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderByFach-orderByLink" id="idd3">Subject</a></th>
+<th style="min-width:150px;" align="left" class="wicket_orderUp"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderByName-orderByLink" id="idcf">Title</a></th>
+<th align="left" class="wicket_orderNone"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderByEcts-orderByLink" id="idd6">ECTS</a></th>
+<th align="left" class="wicket_orderNone"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderByDoz-orderByLink" id="idd4">Lecturer</a></th>
+<th>Time pattern</th>
+<th align="left" class="wicket_orderNone"><a href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-orderBySprache-orderByLink" id="idd5">Language</a></th>
+<th colspan="2">Action</th>
+</tr>
+</thead>
+<tbody><tr class="row">
+<td><input type="checkbox" name="ergebnisContainer:veranstaltungen:1:ausgewaehlt" id="idd7"></td>
+<td>2419</td>
+<td>FS2027</td>
+<td>0</td>
+<td>Lecture</td>
+<td>Computer Science</td>
+<td>Computer Architecture</td>
+<td>5</td>
+<td>Prof. Dr. Example Ada</td>
+<td>13:15-16:00, every Tu</td>
+<td>EN</td>
+<td>
+<a href="./kurzansicht?stammNr=2419&amp;semester=FS2027&amp;lfdNr=0">Short form</a>
+<a style="display:block;" href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-veranstaltungen-1-detailsLink">Details</a>
+<a style="display:block;" target="_blank" rel="noopener" id="id116" href="http://ilias.unibe.ch/ksl/2419-FS2027-0" title="No registration/deregistration in CTS (Admission in ILIAS possible).">ILIAS</a>
+</td>
+</tr><tr class="row">
+<td><input type="checkbox" name="ergebnisContainer:veranstaltungen:2:ausgewaehlt" id="idd8"></td>
+<td>26420</td>
+<td>HS2026</td>
+<td>0</td>
+<td>Lecture</td>
+<td>Sociology</td>
+<td>Applied research methods I</td>
+<td>6</td>
+<td>Prof. Dr. Sample Bo, Dr. Test Cy</td>
+<td>12:15-14:00, every Mo; 14:15-16:00, every Mo</td>
+<td>EN</td>
+<td>
+<a href="./kurzansicht?stammNr=26420&amp;semester=HS2026&amp;lfdNr=0">Short form</a>
+<a style="display:block;" href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-veranstaltungen-2-detailsLink">Details</a>
+<a style="display:block;" target="_blank" rel="noopener" id="id117" href="http://ilias.unibe.ch/ksl/26420-HS2026-0" title="No registration/deregistration in CTS (Admission in ILIAS possible).">ILIAS</a>
+</td>
+</tr><tr class="row">
+<td><input type="checkbox" name="ergebnisContainer:veranstaltungen:16:ausgewaehlt" id="ide6"></td>
+<td>442173</td>
+<td>HS2026</td>
+<td>0</td>
+<td>Lecture</td>
+<td>Computer Science</td>
+<td>Machine Learning</td>
+<td>5</td>
+<td>Prof. Dr. Example Ada</td>
+<td>13:15-16:00, every We</td>
+<td>EN</td>
+<td>
+<a href="./kurzansicht?stammNr=442173&amp;semester=HS2026&amp;lfdNr=0">Short form</a>
+<a style="display:block;" href="./veranstaltungen?4-1.-veranstaltungenForm-ergebnisContainer-veranstaltungen-16-detailsLink">Details</a>
+<a style="display:block;" target="_blank" rel="noopener" id="id122" href="http://ilias.unibe.ch/ksl/442173-HS2026-0" title="No registration/deregistration in CTS (Admission in ILIAS possible).">ILIAS</a>
+</td>
+</tr></tbody></table>
+</form>]]></component></ajax-response>

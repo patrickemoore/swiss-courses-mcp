@@ -9,6 +9,7 @@ from swiss_courses_mcp.adapters.fhnw import FHNWAdapter
 from swiss_courses_mcp.adapters.hesso import HESSOAdapter
 from swiss_courses_mcp.adapters.ost import OSTAdapter
 from swiss_courses_mcp.adapters.supsi import SUPSIAdapter
+from swiss_courses_mcp.adapters.unibe import UnibeAdapter
 from swiss_courses_mcp.adapters.unidistance import UniDistanceAdapter
 from swiss_courses_mcp.adapters.unifr import UnifrAdapter
 from swiss_courses_mcp.adapters.unige import UNIGEAdapter
@@ -33,6 +34,7 @@ ADAPTER_TYPES: tuple[type[Adapter], ...] = (
     USIAdapter,
     UZHAdapter,
     UniDistanceAdapter,
+    UnibeAdapter,
     UnifrAdapter,
     UniluAdapter,
     UnineAdapter,
