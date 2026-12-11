@@ -39,10 +39,7 @@ course keeps its native code and links to its page in the source catalogue.
 
 ## How it works
 
-```
-MCP client ──▶ swiss-courses-mcp ──▶ one adapter per university ──▶ public catalogues
-                 (cache, 1 req/s per host, honest User-Agent)
-```
+![Architecture: an MCP client calls the server on Cloud Run, which queries one adapter per university in parallel against the public catalogues. Artifact Registry, a 1 CHF budget and a billing kill switch sit under the server.](docs/architecture.svg)
 
 Each adapter maps its catalogue onto one schema (`Course`, `Semester`, `Programme`).
 `search_courses` asks the selected adapters in parallel and merges the answers; a broken

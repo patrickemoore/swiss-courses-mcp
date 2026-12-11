@@ -54,6 +54,7 @@ ignore = ["D203", "D213", "COM812", "ISC001", "CPY001"]
 "tests/**" = ["S101", "D", "PLR2004", "ANN", "SLF001", "INP001"]
 "scripts/**" = ["INP001", "T201"]
 "infra/**" = ["INP001"]
+"docs/**" = ["INP001"]
 
 [tool.mypy]
 strict = true
