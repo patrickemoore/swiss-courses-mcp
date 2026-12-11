@@ -18,9 +18,16 @@ It uses public, read-only data only. No student login anywhere.
 | University of Fribourg (`unifr`) | unifr.ch timetable (HTML) | live |
 | University of Lucerne (`unilu`) | portal.unilu.ch Vorlesungsverzeichnis (HTML) | live |
 | University of Neuchâtel (`unine`) | Published study plans (HTML), indexed daily | daily |
+| FHNW (`fhnw`) | Anonymous JSON API behind modulbeschreibungen.webapps.fhnw.ch | live |
+| Bern University of Applied Sciences (`bfh`) | Public IS-Academia portal (is-a.bfh.ch), XML cells | live |
+| HES-SO (`hesso`) | Module lists of the joint HES-SO Masters (MSE, MLS) on hes-so.ch (HTML) | daily |
+| OST Eastern Switzerland UAS (`ost`) | studien.ost.ch module overview (HTML, cached daily) and per-module JSON | daily |
+| SUPSI (`supsi`) | Module cards on supsi.ch programme pages (HTML), indexed daily; module pages live | daily |
+| Zurich University of the Arts (`zhdk`) | Vorlesungsverzeichnis search and course pages (HTML), sessions (JSON) | live |
+| UniDistance Suisse (`unidistance`) | Module lists on the fernuni.ch programme pages (HTML), cached daily | daily |
 
-EPFL, Bern, UNIL and HSG are planned or blocked; see
-[docs/universities.md](docs/universities.md).
+EPFL, Bern, UNIL, HSG, ZHAW, HSLU, FHGR, PH Zürich and the Graduate Institute are planned or
+blocked; see [docs/universities.md](docs/universities.md).
 
 ## Tools
 
