@@ -1,0 +1,182 @@
+[
+ {
+  "assessment": "Note 1–6 (Zehntelsnoten)",
+  "assessmentEN": "Grade 1–6 (decimal grades)",
+  "competences": "<ul style=\"margin:0\">\r\n<li>Die Studierenden kennen die grundlegenden ML-Methoden, die zugehörigen Algorithmen und die wichtigsten Anwendungsgebiete. </li>\r\n<li>Sie sind in der Lage, ML-Algorithmen zu implementieren und auf einfache, praktische Beispiele anzuwenden. </li>\r\n<li>Die Studierenden können Daten und Analyse-Resultate visualisieren und int</li></ul>",
+  "competencesEN": "<ul style=\"margin:0\"><li>The students know basic ML methods, the related algorithms and the most important fields of application.</li> \r\n<li>They are able to implement ML algorithms and apply them to simple but practical problems.</li>\r\n<li>The students can visualize and interpret the data and the results of the analysis.</li> \r\n<li>They are also a</li></ul>",
+  "compulsoryAttendance": "Gemäss Drehbuch",
+  "compulsoryAttendanceEN": "According to the “Drehbuch”",
+  "courseContent": "<p style=\"margin:0\">Machine Learning (ML) Methoden erlauben es, Daten mit Hilfe des Computers zu analysieren um daraus für verschiedene Zwecke Vorhersagen zu machen. In den letzten 10 Jahren wurde Machine Learning zu einer Schlüssel-Kompetenz zur Analyse der wachsenden Datenmengen und ihre Anwendungen sind so allgegenwärtig, dass diese von praktisc",
+  "courseContentEN": "<p style=\"margin:0\">Machine Learning (ML) methods allow the analysis of structured data in order to make predictions, classifications, clusterings or recommendations for various purposes. Over the last ten years, Machine Learning has become a key technology for analyzing the growing data volume. Today, the applications of ML methods are omnipresent",
+  "ects": 3,
+  "keyIdea": "Machine-Learning-Modelle trainieren, interpretieren und ihre Güte quantitativ messen",
+  "keyIdeaEN": "Train, interpret and quantitatively measure the quality of ML models",
+  "language": null,
+  "learningStudyMethod": null,
+  "learningStudyMethodEN": null,
+  "literature": null,
+  "literatureEN": null,
+  "locations": [
+   "Windisch"
+  ],
+  "moduleId": 9226191,
+  "moduleInstances": [
+   {
+    "day": "",
+    "endTime": null,
+    "form": null,
+    "formEN": null,
+    "formFR": null,
+    "language": null,
+    "lecturers": [
+     {
+      "firstName": "Ada",
+      "lastName": "Example",
+      "email": null,
+      "roleId": 2
+     }
+    ],
+    "location": "Windisch",
+    "maxTN": 30,
+    "modulanlassId": 9891781,
+    "number": "0-26HS.I-B-X-0ml.SE/5Id",
+    "startTime": null,
+    "title": "Machine Learning (EN) 26HS 5Id",
+    "titleEN": "Machine Learning (EN) 26HS 5Id",
+    "remarks": null,
+    "literature": null,
+    "periodicity": 7,
+    "admission": null,
+    "admissionEN": null,
+    "admissionFR": null,
+    "fachsemester": null,
+    "fachsemesterEN": null,
+    "fachsemesterFR": null
+   }
+  ],
+  "moduleResponsibles": [],
+  "moduleTypes": [],
+  "moduleTypesEN": [],
+  "weekdays": [],
+  "angebotszugaenge": [],
+  "angebotszugaengeEN": [],
+  "fachsemesters": [],
+  "fachsemestersEN": [],
+  "performanceRecords": "[{\"Modulnummer\":\"0-I-B-X-0ml.HN/16\",\"LeistungsnachweisArt\":\"Leistungsnachweise gemäss Drehbuch\",\"AssessmentType\":\"Assessment according to the “Drehbuch”\",\"Pruefungsart\":null,\"ExamType\":null,\"Dauer\":null,\"Duration\":null,\"Zeitpunkt\":null,\"ExaminationPeriod\":null,\"WeitereInformationen\":null,\"AdditionalInformation\":null,\"Gewichtung\":\"100%\",\"Weighting\":\"\",\"LeistungsbewertungArt\":\"Note 1–6 (Zehntelsnoten)\",\"EvaluationType\":\"Grade 1–6 (decimal grades)\"}]",
+  "performanceRecordsEN": null,
+  "planSemesterModulId": "26HS_9226191",
+  "remarks": "Dieses Modul kann auch als Online-Kurs (mit zusätzlichen Übungen)  absolviert werden.",
+  "remarksEN": "This module is available as an online course (with additional, graded in-house assignments).",
+  "requirements": "<p style=\"margin:0\">Studienjahrgang HS&nbsp;2025 oder später:</p>\r\n<ul style=\"margin:0\">\r\n  <li>Data and AI Fundamentals (daif)</li>\r\n  <li>Einführung in die Analysis (eana)</li>\r\n  <li>Lineare Algebra und Geometrie (lag)</li>\r\n</ul>\r\n<p>Studienjahrgang FS&nbsp;2025 oder früher:</p>\r\n<ul style=\"margin:0\">\r\n  <li>Einführung in Data Science mit Pytho</li></ul>",
+  "requirementsEN": "<p style=\"margin:0\">Students starting HS&nbsp;2025 or later:</p>\r\n<ul style=\"margin:0\">\r\n  <li>Data and AI Fundamentals (daif)</li>\r\n  <li>Einführung in die Analysis (eana)</li>\r\n  <li>Lineare Algebra und Geometrie (lag)</li>\r\n</ul>\r\n<p>Students starting FS&nbsp;2025 or earlier:</p>\r\n<ul style=\"margin:0\">\r\n  <li>Einführung in Data Science mit Pytho</li></ul>",
+  "semesterId": "26HS",
+  "semesterNameLongEN": "Autumn Semester 2026/2027",
+  "semesterNameLong": "Herbstsemester 2026/2027",
+  "studyLevel": "Bachelor",
+  "studyPrograms": [
+   "Informatik Bachelor"
+  ],
+  "studyProgramsEN": [
+   "Informatik Bachelor"
+  ],
+  "teachers": [
+   "Ada Example"
+  ],
+  "title": "Machine Learning",
+  "titleEN": "Machine Learning",
+  "university": "Hochschule für Informatik FHNW",
+  "universityEN": "FHNW School of Computer Science",
+  "bezeichnungLangEN": null,
+  "bezeichnungLang": null,
+  "organizer": "Institut für Data Science"
+ },
+ {
+  "assessment": "<p>Note 1-6 (Zehntelnote)</p>",
+  "assessmentEN": "Grade 1-6 (decimal grades)",
+  "competences": "<p>Die Studierenden können aus Datenbeständen einen Modellierungsdatensatz für Klassifikationsaufgaben erstellen. Sie können Informationen aus mehreren Tabellen unter Berücksichtigung zeitlicher Zusammenhänge integrieren, Zielvariablen konstruieren sowie Daten sinnvoll in Trainings-, Validierungs- und Testdaten partitionieren. Zudem können sie mit ",
+  "competencesEN": "<p>Students can create modelling datasets for classification tasks from existing data sources. They can integrate information from multiple tables while taking temporal relationships into account, construct target variables, and appropriately partition data into training, validation and test sets. Furthermore, they can handle class imbalances and a",
+  "compulsoryAttendance": "<p>Gemäss Angaben auf der Lernplattform Spaces </p>",
+  "compulsoryAttendanceEN": "<p>According to the details on the learning platform Spaces</p>",
+  "courseContent": "<p>Angewandtes Machine Learning beschäftigt sich mit der systematischen Entwicklung und Evaluation von Modellen für praxisnahe Klassifikationsaufgaben auf Basis von Daten aus mehreren Tabellen. Das Modul zeigt auf, wie die Konstruktion von Modellierungsdatensätzen unter Berücksichtigung zeitlicher Zusammenhänge die Anwendbarkeit der darauf trainier",
+  "courseContentEN": "<p>Applied Machine Learning focuses on the systematic development and evaluation of models for real-world classification tasks based on data from multiple tables. The module demonstrates how the construction of modelling datasets, taking temporal relationships into account, influences the applicability of the models trained on them. Other core topi",
+  "ects": 4,
+  "keyIdea": "Einsatz von Machine Learning Methoden für die Praxis.",
+  "keyIdeaEN": "Practical applications of Machine Learning.",
+  "language": null,
+  "learningStudyMethod": "<p>Modultyp: Portfoliomodul </p><p>Lernweg: Demand-based Learning </p>",
+  "learningStudyMethodEN": "<p>Module type: Portfolio module</p><p>Learning path: Demand-based Learning</p>",
+  "literature": null,
+  "literatureEN": null,
+  "locations": [],
+  "moduleId": 9470867,
+  "moduleInstances": [
+   {
+    "day": "",
+    "endTime": null,
+    "form": null,
+    "formEN": null,
+    "formFR": null,
+    "language": null,
+    "lecturers": [
+     {
+      "firstName": "Bo",
+      "lastName": "Sample",
+      "email": null,
+      "roleId": 2
+     }
+    ],
+    "location": "",
+    "maxTN": 100,
+    "modulanlassId": 9927242,
+    "number": "0-27FS.I-B-X-0aml.EN/4Da",
+    "startTime": null,
+    "title": "Angewandtes Machine Learning 27FS 4Da",
+    "titleEN": "Angewandtes Machine Learning 27FS 4Da",
+    "remarks": null,
+    "literature": null,
+    "periodicity": 7,
+    "admission": null,
+    "admissionEN": null,
+    "admissionFR": null,
+    "fachsemester": null,
+    "fachsemesterEN": null,
+    "fachsemesterFR": null
+   }
+  ],
+  "moduleResponsibles": [],
+  "moduleTypes": [],
+  "moduleTypesEN": [],
+  "weekdays": [],
+  "angebotszugaenge": [],
+  "angebotszugaengeEN": [],
+  "fachsemesters": [],
+  "fachsemestersEN": [],
+  "performanceRecords": "[{\"Modulnummer\":\"0-I-B-X-0aml.EN/22\",\"LeistungsnachweisArt\":\"Prüfung\",\"AssessmentType\":null,\"Pruefungsart\":\"Mündlich\",\"ExamType\":null,\"Dauer\":\"30\",\"Duration\":null,\"Zeitpunkt\":\"Ende des Semesters\",\"ExaminationPeriod\":null,\"WeitereInformationen\":\"<p>English exam for exchange students possible</p>\",\"AdditionalInformation\":null,\"Gewichtung\":\"67%\",\"Weighting\":\"\",\"LeistungsbewertungArt\":\"Note 1-6 (Zehntelnote)\",\"EvaluationType\":null},{\"Modulnummer\":\"0-I-B-X-0aml.EN/22\",\"LeistungsnachweisArt\":\"Assignment / Arbeit\",\"AssessmentType\":null,\"Pruefungsart\":\"Schriftlich\",\"ExamType\":null,\"Dauer\":null,\"Duration\":null,\"Zeitpunkt\":\"Während des Semesters\",\"ExaminationPeriod\":null,\"WeitereInformationen\":null,\"AdditionalInformation\":null,\"Gewichtung\":\"33%\",\"Weighting\":\"\",\"LeistungsbewertungArt\":\"Gemäss Modulbeschreibung\",\"EvaluationType\":null}]",
+  "performanceRecordsEN": null,
+  "planSemesterModulId": "27FS_9470867",
+  "remarks": null,
+  "remarksEN": null,
+  "requirements": "<p>Explorative Datenanalyse, Data Wrangling, Grundkompetenz Machine Learning</p>",
+  "requirementsEN": "<p>Exploratory Data Analysis, Data Wrangling, Foundations in Machine Learning</p>",
+  "semesterId": "27FS",
+  "semesterNameLongEN": "Spring Semester 2027",
+  "semesterNameLong": "Frühlingssemester 2027",
+  "studyLevel": "Bachelor",
+  "studyPrograms": [
+   "Datascience Bachelor"
+  ],
+  "studyProgramsEN": [
+   "Datascience Bachelor"
+  ],
+  "teachers": [
+   "Bo Sample"
+  ],
+  "title": "Angewandtes Machine Learning",
+  "titleEN": "Applied Machine Learning",
+  "university": "Hochschule für Informatik FHNW",
+  "universityEN": "FHNW School of Computer Science",
+  "bezeichnungLangEN": null,
+  "bezeichnungLang": null,
+  "organizer": "Institut für Data Science"
+ }
+]

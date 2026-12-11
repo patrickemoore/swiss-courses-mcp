@@ -38,3 +38,14 @@ async def test_post_and_http_errors() -> None:
     assert await client.text("https://a.ch/form", ttl=1, data={"q": "x"}) == "ok"
     with pytest.raises(httpx.HTTPStatusError):
         await client.text("https://a.ch/down", ttl=1)
+
+
+@respx.mock
+async def test_post_json_sends_json_and_caches() -> None:
+    route = respx.post("https://a.ch/api").mock(return_value=httpx.Response(200, json=[1]))
+    client = fetcher()
+    assert await client.post_json("https://a.ch/api", {"q": "x"}, ttl=60) == [1]
+    assert await client.post_json("https://a.ch/api", {"q": "x"}, ttl=60) == [1]
+    assert route.call_count == 1
+    assert route.calls.last.request.content == b'{"q":"x"}'
+    await client.aclose()

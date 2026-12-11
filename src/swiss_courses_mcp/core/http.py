@@ -75,6 +75,18 @@ class Fetcher:
         body = await self.text(url, ttl=ttl, params=params, headers={"Accept": "application/json"})
         return json.loads(body)
 
+    async def post_json(self, url: str, body: Any, *, ttl: float) -> Any:  # noqa: ANN401 - JSON is untyped
+        """POST ``body`` as JSON and parse the JSON answer, cached for ``ttl``."""
+        key = json.dumps([url, body], sort_keys=True)
+        cached = self._cache.get(key)
+        if cached is not None:
+            return cached
+        await self._limiter.wait(urlsplit(url).netloc)
+        response = await self._client.post(url, json=body, headers={"Accept": "application/json"})
+        parsed = response.raise_for_status().json()
+        self._cache.set(key, parsed, ttl)
+        return parsed
+
     async def aclose(self) -> None:
         """Close the underlying connection pool."""
         await self._client.aclose()

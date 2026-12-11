@@ -1,0 +1,80 @@
+{
+ "searchQuery": {
+  "searchText": "",
+  "facetQuery": [],
+  "zeitVonRangeStart": null,
+  "zeitVonRangeEnd": null
+ },
+ "facetResults": [
+  {
+   "name": "translated_SemesterId",
+   "values": [
+    {
+     "displayValueEnglish": "Spring Semester 2027",
+     "displayValueGerman": "Frühlingssemester 2027",
+     "value": "27FS"
+    },
+    {
+     "displayValueEnglish": "Autumn Semester 2026/2027",
+     "displayValueGerman": "Herbstsemester 2026/2027",
+     "value": "26HS"
+    },
+    {
+     "displayValueEnglish": "Autumn Semester 2025/2026",
+     "displayValueGerman": "Herbstsemester 2025/2026",
+     "value": "25HS"
+    },
+    {
+     "displayValueEnglish": "Spring Semester 2026",
+     "displayValueGerman": "Frühlingssemester 2026",
+     "value": "26FS"
+    },
+    {
+     "displayValueEnglish": "Autumn Semester 2024/2025",
+     "displayValueGerman": "Herbstsemester 2024/2025",
+     "value": "24HS"
+    },
+    {
+     "displayValueEnglish": "Spring Semester 2025",
+     "displayValueGerman": "Frühlingssemester 2025",
+     "value": "25FS"
+    },
+    {
+     "displayValueEnglish": "Spring Semester 2024",
+     "displayValueGerman": "Frühlingssemester 2024",
+     "value": "24FS"
+    },
+    {
+     "displayValueEnglish": "Autumn Semester 2023/2024",
+     "displayValueGerman": "Herbstsemester 2023/2024",
+     "value": "23HS"
+    },
+    {
+     "displayValueEnglish": "Spring Semester 2023",
+     "displayValueGerman": "Frühlingssemester 2023",
+     "value": "23FS"
+    },
+    {
+     "displayValueEnglish": "Autumn Semester 2022/2023",
+     "displayValueGerman": "Herbstsemester 2022/2023",
+     "value": "22HS"
+    }
+   ]
+  },
+  {
+   "name": "Languages",
+   "values": [
+    {
+     "displayValueEnglish": null,
+     "displayValueGerman": null,
+     "value": "Deutsch"
+    },
+    {
+     "displayValueEnglish": null,
+     "displayValueGerman": null,
+     "value": "Englisch"
+    }
+   ]
+  }
+ ]
+}
