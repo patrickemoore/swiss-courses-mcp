@@ -1,0 +1,52 @@
+[
+ {
+  "name": "unidistance-bachelor-in-recht.html",
+  "url": "https://fernuni.ch/studium/bachelor/bachelor-in-recht/studieninhalte",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-bachelor-in-psychologie.html",
+  "url": "https://fernuni.ch/studium/bachelor/bachelor-in-psychologie/studieninhalte-mono",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-bachelor-in-business-and-economics.html",
+  "url": "https://fernuni.ch/studium/bachelor/bachelor-in-business-and-economics/modulbeschreibungen",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-bachelor-in-geschichte.html",
+  "url": "https://fernuni.ch/studium/bachelor/bachelor-in-geschichte/studieninhalte-mono",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-bachelor-in-mathematik.html",
+  "url": "https://fernuni.ch/studium/bachelor/bachelor-in-mathematik/studieninhalte",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-master-in-psychologie.html",
+  "url": "https://fernuni.ch/studium/master/master-in-psychologie/studieninhalte",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-master-in-recht.html",
+  "url": "https://fernuni.ch/studium/master/master-in-recht/studieninhalte",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-master-in-economics-business-and-data-analytics.html",
+  "url": "https://fernuni.ch/studium/master/master-in-economics-business-and-data-analytics/studieninhalte",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-master-in-geschichte.html",
+  "url": "https://fernuni.ch/studium/master/master-in-geschichte/studieninhalte",
+  "method": "GET"
+ },
+ {
+  "name": "unidistance-master-in-artificial-intelligence.html",
+  "url": "https://fernuni.ch/studium/master/master-in-artificial-intelligence/studieninhalte",
+  "method": "GET"
+ }
+]

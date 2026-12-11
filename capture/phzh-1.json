@@ -1,0 +1,12 @@
+[
+ {
+  "name": "phzh-modulverzeichnis.html",
+  "url": "https://phzh.ch/studium/studiengaenge/modulverzeichnis/",
+  "method": "GET"
+ },
+ {
+  "name": "phbern-anlassverzeichnis.html",
+  "url": "https://bios.phbern.ch/oeffentliches-anlassverzeichnis",
+  "method": "GET"
+ }
+]
