@@ -15,6 +15,7 @@ It uses public, read-only data only. No student login anywhere.
 | University of Geneva (`unige`) | REST API behind pgc.unige.ch | live |
 | University of Basel (`unibas`) | Vorlesungsverzeichnis search (HTML) and programme tree (JSON) | live |
 | USI (`usi`) | search.usi.ch (HTML); blocked from cloud hosts by Cloudflare, works locally | live |
+| EPFL (`epfl`) | Daily index of edu.epfl.ch study plans; coursebook pages for details | daily |
 | University of Fribourg (`unifr`) | unifr.ch timetable (HTML) | live |
 | University of Lucerne (`unilu`) | portal.unilu.ch Vorlesungsverzeichnis (HTML) | live |
 | University of Neuchâtel (`unine`) | Published study plans (HTML), indexed daily | daily |
@@ -26,7 +27,7 @@ It uses public, read-only data only. No student login anywhere.
 | Zurich University of the Arts (`zhdk`) | Vorlesungsverzeichnis search and course pages (HTML), sessions (JSON) | live |
 | UniDistance Suisse (`unidistance`) | Module lists on the fernuni.ch programme pages (HTML), cached daily | daily |
 
-EPFL, Bern, UNIL, HSG, ZHAW, HSLU, FHGR, PH Zürich and the Graduate Institute are planned or
+Bern, UNIL, HSG, ZHAW, HSLU, FHGR, PH Zürich and the Graduate Institute are planned or
 blocked; see [docs/universities.md](docs/universities.md).
 
 ## Tools
@@ -46,10 +47,7 @@ course keeps its native code and links to its page in the source catalogue.
 
 ## How it works
 
-```
-MCP client ──▶ swiss-courses-mcp ──▶ one adapter per university ──▶ public catalogues
-                 (cache, 1 req/s per host, honest User-Agent)
-```
+![Architecture: an MCP client calls the server on Cloud Run, which queries one adapter per university in parallel against the public catalogues. Artifact Registry, a 1 CHF budget and a billing kill switch sit under the server.](docs/architecture.svg)
 
 Each adapter maps its catalogue onto one schema (`Course`, `Semester`, `Programme`).
 `search_courses` asks the selected adapters in parallel and merges the answers; a broken

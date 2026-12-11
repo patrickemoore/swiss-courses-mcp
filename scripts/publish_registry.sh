@@ -3,7 +3,7 @@
 # Runs in CI on main after a successful deploy; signs in with the job's GitHub OIDC token.
 set -euo pipefail
 
-PUBLISHER_VERSION="v1.8.25"
+PUBLISHER_VERSION="v1.8.24" # v1.8.25 shipped without binaries
 REGISTRY="https://registry.modelcontextprotocol.io"
 
 name="$(jq -r .name server.json)"
