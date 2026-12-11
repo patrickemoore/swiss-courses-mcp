@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="iso-8859-15" standalone="no"?>
+<cell id="5018132302" package="PORTAL6S" ukey="7448222412" lang="de">
+ <startaction type="javascript">
+    var w_divs=document.getElementsByTagName(&quot;div&quot;);
+    var w_uls=document.getElementsByTagName(&quot;ul&quot;);
+    var w_divCherchee;
+    var w_divParent;
+    var w_ulParent;
+
+    for (var i=0; i&lt; w_uls.length; i++) {
+      if (w_uls[i].getAttribute(&quot;ewnet:onglet&quot;)){
+        for (l=0; l&lt;w_uls[i].childNodes.length; l++) {
+          if (w_uls[i].childNodes[l].innerText == &quot;&quot;) {
+            w_ulParent=w_uls[i];
+            ewnet.removeClass(w_uls[i].childNodes[l], &quot;cache&quot;);
+            ewnet.addClass(w_uls[i].childNodes[l], &quot;selected&quot;);
+          }
+    
+        }
+      }
+    
+    }
+
+    for (l=0; l&lt;w_ulParent.childNodes.length; l++) {
+      if (w_ulParent.childNodes[l].innerText != &quot;&quot;) {
+        ewnet.removeClass(w_ulParent.childNodes[l], &quot;selected&quot;);
+        ewnet.addClass(w_ulParent.childNodes[l], &quot;cache&quot;);
+      }
+    }
+
+    for (var i=0; i&lt; w_divs.length; i++) {
+      if (w_divs[i].getAttribute(&quot;ewnet:includecell&quot;)){
+        str = w_divs[i].getAttribute(&quot;ewnet:includecell&quot;);
+        if (str.indexOf(&quot;cellname:&quot;) &gt;-1) {
+          w_divCherchee=w_divs[i];
+          w_divParent=w_divCherchee.parentNode;
+          ewnet.removeClass(w_divCherchee, &quot;cache&quot;);
+          ewnet.addClass(w_divCherchee, &quot;selected&quot;);
+        }
+      }
+    }
+    
+    for (var i=0; i&lt;w_divParent.childNodes.length; i++) {
+      w_divChild=w_divParent.childNodes[i];
+      str = w_divChild.getAttribute(&quot;ewnet:includecell&quot;);
+      if (str.indexOf(&quot;cellname:&quot;)==-1) {
+        ewnet.removeClass(w_divChild, &quot;selected&quot;);
+        ewnet.addClass(w_divChild, &quot;cache&quot;);
+      }
+    }
+    </startaction>
+ <tablercc>autofilter:off;sortby:off;directsortby:off;cursor:off;toggle:off;excel:off;mname:saveXls;callbackmname:xls;defaultlocked:off;accessfiltersbyheader:off;resume:none;alwaysSetIds:off;displayImg:off;autoinfobulle:off;fixedhead:off;fixedheadcss:off;fixedfirstcol:off;cellgrid:off;</tablercc>
+ <edit new="1">
+  <exports pdf="0" xls="0" header="1">1</exports>
+  <submit libelle="OK" cacher="0" cacherSi1Element="1"></submit>
+ </edit>
+ <filtre new="1">
+  <submit libelle="OK" cacher="0" cacherSi1Element="1"></submit>
+  <select libelle="Studienjahr *" name="ww_x_periode_5018132302" value="HS4341459913" tri="descending" typeTri="text" readonly="0" multiple="0" ewnetedition="0" loadonchange="loadonchange" individuel="0" ewnetrequired="0">
+   <option value="HS4064409529" tri="1">2025-2026 - Herbst</option>
+   <option value="FS4064409529" tri="2">2025-2026 - Frühling</option>
+   <option value="HS4341459913" selected="selected" tri="3">2026-2027 - Herbst</option>
+   <option value="FS4341459913" tri="4">2026-2027 - Frühling</option>
+   <option value="HS4647425659" tri="5">2027-2028 - Herbst</option>
+   <option value="FS4647425659" tri="6">2027-2028 - Frühling</option>
+  </select>
+  <select libelle="Departement *" name="ww_i_departement_5018132302" value="31417" tri="ascending" typeTri="text" readonly="0" multiple="0" ewnetedition="0" loadonchange="loadonchange" individuel="0" ewnetrequired="0">
+   <option value="31417" selected="selected">Architektur, Holz und Bau</option>
+   <option value="33538">Gesundheit</option>
+   <option value="30887">Hochschule der Künste Bern</option>
+   <option value="32477">Hochschule für Agrar-, Forst- und Lebensmittelwissenschaften</option>
+   <option value="1659220795">Höhere Fachschule Holz</option>
+   <option value="34070">Soziale Arbeit</option>
+   <option value="30355">Technik und Informatik</option>
+   <option value="3720753582">Vizerektorat Lehre</option>
+   <option value="33007">Wirtschaft</option>
+  </select>
+  <input libelle="Modultitel/-code *" name="ww_x_search_5018132302" type="text" size="40" ewnetrequired="0" livesearch="0" livesearch_minChar="3" livesearch_elem="tr" loadonchange="loadonchange"></input>
+ </filtre>
+ <customvariables>
+ </customvariables>
+ <editablecolumn>
+ </editablecolumn>
+ <hideFirstCol>1</hideFirstCol>
+ <synchroclick>1</synchroclick>
+ <selfSynchro>0</selfSynchro>
+ <liste>1</liste>
+ <listeClasse>liste-modele-plan</listeClasse>
+ <ligneClasseLi>infos-bas-li</ligneClasseLi>
+ <dataEqualizer>0</dataEqualizer>
+ <javascriptOnClick></javascriptOnClick>
+ <orderTriLigne codeImgExtendToOpen="LISTTOOPEN" codeImgExtendToClose="LISTTOCLOSE" extendZoneNoResize="0">ascending</orderTriLigne>
+ <ruptureToggle>0</ruptureToggle>
+ <ruptureMemo>0</ruptureMemo>
+ <ligneClasse>infos-bas</ligneClasse>
+ <hideEditionButtons>0</hideEditionButtons>
+ <editionColImg>IC-EDITION_COLUMN</editionColImg>
+ <hideTableHead>1</hideTableHead>
+ <tr>
+  <th></th>
+ </tr>
+ <nomberOfPckCols>0</nomberOfPckCols>
+ <nomberOfVarCols>0</nomberOfVarCols>
+ <end></end>
+ <title>Einzelmodule</title>
+ <escapeTitle>Einzelmodule</escapeTitle>
+</cell>
+<!--?lang='de'?-->

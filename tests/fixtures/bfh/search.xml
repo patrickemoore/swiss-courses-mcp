@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="iso-8859-15" standalone="no"?>
+<cell id="5018132302" package="PORTAL6S" ukey="9259387822" lang="de">
+ <startaction type="javascript"></startaction>
+ <tablercc>autofilter:off;sortby:off;directsortby:off;cursor:off;toggle:off;excel:off;mname:saveXls;callbackmname:xls;defaultlocked:off;accessfiltersbyheader:off;resume:none;alwaysSetIds:off;displayImg:off;autoinfobulle:off;fixedhead:off;fixedheadcss:off;fixedfirstcol:off;cellgrid:off;</tablercc>
+ <edit new="1">
+  <exports pdf="0" xls="0" header="1">1</exports>
+  <submit libelle="OK" cacher="0" cacherSi1Element="1"></submit>
+ </edit>
+ <filtre new="1">
+  <submit libelle="OK" cacher="0" cacherSi1Element="1"></submit>
+  <select libelle="Studienjahr *" name="ww_x_periode_5018132302" value="HS4341459913" tri="descending" typeTri="text" readonly="0" multiple="0" ewnetedition="0" loadonchange="loadonchange" individuel="0" ewnetrequired="0">
+   <option value="HS4064409529" tri="1">2025-2026 - Herbst</option>
+   <option value="FS4064409529" tri="2">2025-2026 - Frühling</option>
+   <option value="HS4341459913" selected="selected" tri="3">2026-2027 - Herbst</option>
+   <option value="FS4341459913" tri="4">2026-2027 - Frühling</option>
+   <option value="HS4647425659" tri="5">2027-2028 - Herbst</option>
+   <option value="FS4647425659" tri="6">2027-2028 - Frühling</option>
+  </select>
+  <select libelle="Departement *" name="ww_i_departement_5018132302" value="30355" tri="ascending" typeTri="text" readonly="0" multiple="0" ewnetedition="0" loadonchange="loadonchange" individuel="0" ewnetrequired="0">
+   <option value="31417">Architektur, Holz und Bau</option>
+   <option value="33538">Gesundheit</option>
+   <option value="30887">Hochschule der Künste Bern</option>
+   <option value="32477">Hochschule für Agrar-, Forst- und Lebensmittelwissenschaften</option>
+   <option value="1659220795">Höhere Fachschule Holz</option>
+   <option value="34070">Soziale Arbeit</option>
+   <option value="30355" selected="selected">Technik und Informatik</option>
+   <option value="3720753582">Vizerektorat Lehre</option>
+   <option value="33007">Wirtschaft</option>
+  </select>
+  <input libelle="Modultitel/-code *" name="ww_x_search_5018132302" type="text" value="machine" size="40" ewnetrequired="0" livesearch="0" livesearch_minChar="3" livesearch_elem="tr" loadonchange="loadonchange"></input>
+ </filtre>
+ <customvariables>
+ </customvariables>
+ <editablecolumn>
+ </editablecolumn>
+ <hideFirstCol>1</hideFirstCol>
+ <synchroclick>1</synchroclick>
+ <selfSynchro>0</selfSynchro>
+ <liste>1</liste>
+ <listeClasse>liste-modele-plan</listeClasse>
+ <ligneClasseLi>infos-bas-li</ligneClasseLi>
+ <dataEqualizer>0</dataEqualizer>
+ <javascriptOnClick></javascriptOnClick>
+ <orderTriLigne codeImgExtendToOpen="LISTTOOPEN" codeImgExtendToClose="LISTTOCLOSE" extendZoneNoResize="0">ascending</orderTriLigne>
+ <ruptureToggle>0</ruptureToggle>
+ <ruptureMemo>0</ruptureMemo>
+ <ligneClasse>infos-bas</ligneClasse>
+ <hideEditionButtons>0</hideEditionButtons>
+ <editionColImg>IC-EDITION_COLUMN</editionColImg>
+ <hideTableHead>1</hideTableHead>
+ <tr>
+  <th></th>
+ </tr>
+ <tr id="ww_i_itemPlan=5376920288" css="prtl-listrow plan">
+  <td tri="principles_of_machine_learning,_bti2012,_bsc_informatik_3hs_tz_biel/bienne" signature="ww_i_itemPlan=5376920288" signaturesynchromove="ww_i_itemPlan=5376920288" dragDropFiltre="1" clickFiltre="1">[JS][ONCLICK]prtl.mainManager.selectOnglet(null, &apos;40&apos;, false, true); prtl.synchronize(&apos;ww_n_keyFiche=249011223553656&amp;zz_n_retour=22&apos;, prtl.mainManager.getOngletRef({id: &apos;40&apos;}).onglet);[/ONCLICK][DIV::matiere]Principles of Machine Learning[/DIV:][DIV::ligne2]BTI2012 | BSc Informatik | 3HS | TZ | Biel/Bienne[/DIV:][/JS]</td>
+  <td dataReferenceData="1">[JS][ONCLICK]prtl.mainManager.selectOnglet(null, &apos;40&apos;, false, true); prtl.synchronize(&apos;ww_n_keyFiche=249011223553656&amp;zz_n_retour=22&apos;, prtl.mainManager.getOngletRef({id: &apos;40&apos;}).onglet);[/ONCLICK][DIV::matiere]Principles of Machine Learning[/DIV:][DIV::ligne2]BTI2012 | BSc Informatik | 3HS | TZ | Biel/Bienne[/DIV:][/JS]</td>
+ </tr>
+ <tr id="ww_i_itemPlan=5377102200" css="prtl-listrow plan">
+  <td tri="eva_smldm_:_simulation,_machine_learning_and_bi_for_decision_making,_mte7120,_msc_engineering_1hs_vztz_biel_bienne" signature="ww_i_itemPlan=5377102200" signaturesynchromove="ww_i_itemPlan=5377102200" dragDropFiltre="1" clickFiltre="1">[JS][ONCLICK]prtl.mainManager.selectOnglet(null, &apos;40&apos;, false, true); prtl.synchronize(&apos;ww_n_keyFiche=518742538099835&amp;zz_n_retour=22&apos;, prtl.mainManager.getOngletRef({id: &apos;40&apos;}).onglet);[/ONCLICK][DIV::matiere]EVA SMLDM : Simulation, Machine Learning and BI for Decision Making[/DIV:][DIV::ligne2]MTE7120 | MSc Engineering | 1HS | VZTZ | Biel-Bienne[/DIV:][/JS]</td>
+  <td dataReferenceData="1">[JS][ONCLICK]prtl.mainManager.selectOnglet(null, &apos;40&apos;, false, true); prtl.synchronize(&apos;ww_n_keyFiche=518742538099835&amp;zz_n_retour=22&apos;, prtl.mainManager.getOngletRef({id: &apos;40&apos;}).onglet);[/ONCLICK][DIV::matiere]EVA SMLDM : Simulation, Machine Learning and BI for Decision Making[/DIV:][DIV::ligne2]MTE7120 | MSc Engineering | 1HS | VZTZ | Biel-Bienne[/DIV:][/JS]</td>
+ </tr>
+ <tr id="ww_i_itemPlan=5376819034" css="prtl-listrow plan">
+  <td tri="principles_of_machine_learning,_bti2012,_bsc_informatik_7hs_tz_biel_bienne" signature="ww_i_itemPlan=5376819034" signaturesynchromove="ww_i_itemPlan=5376819034" dragDropFiltre="1" clickFiltre="1">[JS][ONCLICK]prtl.mainManager.selectOnglet(null, &apos;40&apos;, false, true); prtl.synchronize(&apos;ww_n_keyFiche=701344965068621&amp;zz_n_retour=22&apos;, prtl.mainManager.getOngletRef({id: &apos;40&apos;}).onglet);[/ONCLICK][DIV::matiere]Principles of Machine Learning[/DIV:][DIV::ligne2]BTI2012 | BSc Informatik | 7HS | TZ | Biel-Bienne[/DIV:][/JS]</td>
+  <td dataReferenceData="1">[JS][ONCLICK]prtl.mainManager.selectOnglet(null, &apos;40&apos;, false, true); prtl.synchronize(&apos;ww_n_keyFiche=701344965068621&amp;zz_n_retour=22&apos;, prtl.mainManager.getOngletRef({id: &apos;40&apos;}).onglet);[/ONCLICK][DIV::matiere]Principles of Machine Learning[/DIV:][DIV::ligne2]BTI2012 | BSc Informatik | 7HS | TZ | Biel-Bienne[/DIV:][/JS]</td>
+ </tr>
+ <nomberOfPckCols>0</nomberOfPckCols>
+ <nomberOfVarCols>0</nomberOfVarCols>
+ <end></end>
+ <title>Einzelmodule</title>
+ <escapeTitle>Einzelmodule</escapeTitle>
+</cell>
+<!--?lang='de'?-->

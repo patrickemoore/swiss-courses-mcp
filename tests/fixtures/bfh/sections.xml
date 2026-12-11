@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="iso-8859-15" standalone="no"?>
+<cell id="2864938603" package="PORTAL6S" ukey="9970574666" refKey="466218136" lang="de" display="1">
+ <params>
+  <readonly>readonly</readonly>
+  <edition texteriche="texteriche"></edition>
+ </params>
+ <changement-langue>
+  <params>
+   <synchronize>synchronize</synchronize>
+  </params>
+  <boutons>
+   <bouton selected="selected" ordre="1">
+    <libelle>D</libelle>
+    <signature>ww_i_itemplan=5376734877&amp;zz_c_langue=de</signature>
+   </bouton>
+   <bouton ordre="3">
+    <libelle>E</libelle>
+    <signature>ww_i_itemplan=5376734877&amp;zz_c_langue=en</signature>
+   </bouton>
+   <bouton ordre="2">
+    <libelle>F</libelle>
+    <signature>ww_i_itemplan=5376734877&amp;zz_c_langue=fr</signature>
+   </bouton>
+  </boutons>
+ </changement-langue>
+ <rubriques>
+  <rubrique class="textefiche_kuerzel">
+   <libelle>Kürzel</libelle>
+<contenu><p>MachLearn</p><p><span style="font-family: helvetica; font-size: xx-small;"> </span></p></contenu>
+  </rubrique>
+  <rubrique class="modulverantwortung">
+   <libelle>Modulverantwortung</libelle>
+<contenu><p>Ada Example (exa1)</p><p> </p></contenu>
+  </rubrique>
+  <rubrique class="kurzbezeichnung">
+   <libelle>Kurzbeschreibung des Moduls</libelle>
+<contenu><p><span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;">Das Modul zielt darauf ab, Studierenden einen fundierten Einstieg in die Theorie und praktische Anwendung der Methoden des Machine Learning zu bieten.</span></p><p>Die Vermittlung theoretischen Wissens in Kombination mit anschaulicher praktischer Anwendung dient der Entwicklung von Verständnis für die inhärenten Stärken und Schwächen von Machine Learning.</p><p>Durch das Modul sollen die Studierenden in die Lage versetzt werden, die sich durch die Technologie bietenden Möglichkeiten und Limitierungen für praktische Anwendungsfälle abzuschätzen.</p></contenu>
+  </rubrique>
+  <rubrique class="eingangskompetenz">
+   <libelle>Eingangskompetenz</libelle>
+<contenu><p>Grundlagen der Programmierung</p></contenu>
+  </rubrique>
+  <rubrique class="kompetenz">
+   <libelle>Kompetenz</libelle>
+<contenu><p>Nach Abschluss des Moduls haben die Studierenden die folgenden Kompetenzen auf den angegebenen Niveaustufen erworben:</p><p><em>1. Wissen und Verstehen</em></p><p>Die Studierenden sind nach Abschluss des Moduls vertraut mit der grundlegenden Terminologie des maschinellen Lernens.</p><p>Sie unterscheiden zwischen verschiedenen Arten des maschinellen Lernens und kennen zentrale Anwendungsfällen für diese.</p><p>Sie verstehen das Konzept der Evaluierung und dessen Bedeutung als Teil der für den Einsatz maschinellen Lernens notwendigen Modellierung.</p><p>Erkenntnisse bezüglich der praktischen Anwendung von Machine Learning werden in den Anwendungsbereichen des Natural Language Processing und Computer Vision erlangt.</p><p>Spezifische Vor- und Nachteile des Machine Learning Ansatzes und die sich daraus ergebenden Abhängigkeiten in Bezug auf die erfolgreiche Anwendung der Technologie werden auf Basis praktischer Anwendungsfälle vermittelt.</p><p><em>2. Anwenden und Analyse</em></p><p>Die Studierenden können praktische Anwendungsfälle durch Anwendung von Modellierung als Problemstellung des maschinellen Lernens darstellen.</p><p>Sie sind vertraut mit den notwendigen Schritten zur Erstellung von Evaluierungsprozessen und sind in der Lage darauf basierende Messungen vorzunehmen und zu interpretieren.</p><p>Sie können konkrete praktische Anwendungen von Deep Learning auf Basis bestehender Frameworks und Implementierungen in den Bereichen Natural Language Processing und Computer Vision umzusetzen.</p><p><em>3. Synthese und Beurteilen</em></p><p>Die Studierenden sind befähigt, sich nach dem Abschluss des Moduls in eigener Initiative bezüglich der Thematik weiterzubilden.</p><p>In Hinsicht auf die praktische Anwendung des Machine Learning sollen sie fähig sein, die für einen spezifischen Einsatz der Technologie notwendigen Schritte zu erkennen und Aufwände abzuschätzen.</p><p>Sie sollen in der Lage sein, die potenziellen Erfolgsaussichten für die Anwendung der Technologie auf bestimmte Anwendungsfälle einzuordnen.</p></contenu>
+  </rubrique>
+  <rubrique class="inhalt">
+   <libelle>Inhalt</libelle>
+<contenu><p>In diesem Modul werden die folgenden Themen und Inhalte behandelt:</p><p>Grundlagen des Maschinellen Lernens</p><p>Supervised Learning</p><p>Unsupervised Learning</p><p>Machine Learning Tasks</p><p>Modellierung und Evaluierung</p><p>Modellierung von Tasks</p><p>Evaluierung</p><p>Optimierung von Modellen</p><p>Anwendung von Machine Learning</p><p>Natural Language Processing</p><p>Computer Vision</p><p>Stärken und Schwächen des Machine Learning</p></contenu>
+  </rubrique>
+  <rubrique class="textefiche_lernform">
+   <libelle>Lehr- und Lernform</libelle>
+<contenu><p>Interaktiver Unterricht</p><p>Vorlesung mit Übung</p></contenu>
+  </rubrique>
+  <rubrique class="lernmethode">
+   <libelle>Lehr- und Lernmethode</libelle>
+<contenu><p>darbietend-entwickelnde Methode / Frontalunterricht</p><p>fragend-entwickelnde Methode / Lehrgespräch</p><p>Problem Based learning</p><p>Gruppenarbeit</p><p>Einzelarbeit</p><p>Kontaktstudium</p><p>Begleitete Übung</p></contenu>
+  </rubrique>
+  <rubrique class="workload">
+   <libelle>Workload</libelle>
+<contenu><p>60</p></contenu>
+  </rubrique>
+  <rubrique class="kontaktstudium">
+   <libelle>Kontaktstudium</libelle>
+<contenu><p>32</p></contenu>
+  </rubrique>
+  <rubrique class="selbststudium">
+   <libelle>Selbststudium</libelle>
+<contenu><p>28</p></contenu>
+  </rubrique>
+  <rubrique class="textefiche_kompetenznachweis">
+   <libelle>Kompetenznachweis</libelle>
+<contenu><p>Erfahrungsnachweis (E)</p><p>Details zu den Kompetenznachweisen werden von den jeweiligen Dozierenden zu Beginn der Veranstaltung spezifiziert.</p></contenu>
+  </rubrique>
+  <rubrique class="bemerkung">
+   <libelle>Bemerkung</libelle>
+<contenu><p>Die Dozierenden können vorsehen, dass gewisse Kompetenznachweise während des Semesters allenfalls auch online erbracht werden können. Details zu den Kompetenznachweisen werden von den jeweiligen Dozierenden zu Beginn der Veranstaltung spezifiziert.</p><p><span style="font-family: helvetica; font-size: xx-small;"> </span></p></contenu>
+  </rubrique>
+ </rubriques>
+</cell>
+<!--?lang='de';display='1'?-->
