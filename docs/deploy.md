@@ -9,8 +9,8 @@ Live endpoint: `https://swiss-courses-mcp-53157431770.europe-west1.run.app/mcp`.
 ## Pieces
 | Piece | Where | Notes |
 | --- | --- | --- |
-| Cloud Run service `swiss-courses-mcp` | `infra/run.tf` | Scales 0 to 1 instance, CPU billed only during requests, public (`allUsers` invoker) |
-| Artifact Registry `swiss-courses-mcp` | `infra/run.tf` | Keeps the 3 newest images |
+| Cloud Run service `swiss-courses-mcp` | `infra/main.tf` | Scales 0 to 1 instance, CPU billed only during requests, public (`allUsers` invoker) |
+| Artifact Registry `swiss-courses-mcp` | `infra/main.tf` | Keeps the 3 newest images |
 | Budget, Pub/Sub topic, `budget-killswitch` function | `infra/budget.tf`, `infra/killswitch.tf` | Detaches billing when actual cost reaches the budget |
 | State bucket `<project>-tfstate`, deployer service account, GitHub OIDC pool | `infra/bootstrap.sh` | Created once by the project owner |
 

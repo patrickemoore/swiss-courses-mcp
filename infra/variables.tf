@@ -15,7 +15,7 @@ variable "billing_account" {
 }
 
 variable "image" {
-  description = "Container image to run, set by CI to the commit's tag."
+  description = "Container image to run, set by CI to the pushed image's digest."
   type        = string
 }
 

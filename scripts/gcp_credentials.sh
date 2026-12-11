@@ -6,7 +6,7 @@ set -euo pipefail
 out="${1:-$RUNNER_TEMP/gcp.json}"
 aud="//iam.googleapis.com/projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/providers/github"
 umask 077
-cat > "$out" <<JSON
+cat >"$out" <<JSON
 {
   "type": "external_account",
   "audience": "${aud}",
@@ -20,5 +20,5 @@ cat > "$out" <<JSON
   }
 }
 JSON
-echo "GOOGLE_APPLICATION_CREDENTIALS=$out" >> "$GITHUB_ENV"
-echo "CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE=$out" >> "$GITHUB_ENV"
+echo "GOOGLE_APPLICATION_CREDENTIALS=$out" >>"$GITHUB_ENV"
+echo "CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE=$out" >>"$GITHUB_ENV"

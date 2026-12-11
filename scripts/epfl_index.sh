@@ -4,11 +4,10 @@
 set -euo pipefail
 
 TAG="epfl-index"
-builder="src/swiss_courses_mcp/adapters/epfl/index.py src/swiss_courses_mcp/adapters/epfl/studyplan.py"
+builder=(src/swiss_courses_mcp/adapters/epfl/index.py src/swiss_courses_mcp/adapters/epfl/studyplan.py)
 
-if [ "${EVENT:-}" = "push" ] && gh release view "$TAG" >/dev/null 2>&1; then
-  # shellcheck disable=SC2086 # word-splitting the file list is intended
-  if [ -z "${BEFORE:-}" ] || git diff --quiet "$BEFORE" HEAD -- $builder 2>/dev/null; then
+if [[ "${EVENT:-}" == "push" ]] && gh release view "$TAG" >/dev/null 2>&1; then
+  if [[ -z "${BEFORE:-}" ]] || git diff --quiet "$BEFORE" HEAD -- "${builder[@]}" 2>/dev/null; then
     echo "::notice::EPFL index is current; the builder did not change"
     exit 0
   fi

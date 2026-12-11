@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 env:
   UV_VERSION: "0.11.32"
 
@@ -31,13 +35,19 @@ jobs:
         shell: bash
         run: |
           python3 -m pip install -q "uv==${UV_VERSION}" || python -m pip install -q "uv==${UV_VERSION}"
-          uv sync --locked
+          uv sync --frozen
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uv run mypy src tests scripts --exclude scripts/vulture_whitelist.py
       - run: uv run python scripts/check_limits.py
       - run: uv run vulture
       - run: uv run deptry src
+      - name: Shell scripts, workflows and citation
+        run: |
+          git ls-files '*.sh' | xargs uvx --from shellcheck-py==0.11.0.1 shellcheck
+          git ls-files '*.sh' | xargs uvx --from shfmt-py==4.3.0 shfmt -i 2 -ci -d
+          uvx --from actionlint-py==1.7.12.25 actionlint
+          uvx cffconvert==2.0.0 --validate
 
   commits:
     name: Commit authorship
@@ -64,7 +74,21 @@ jobs:
       - *uv
       - name: Unit and end-to-end tests with branch coverage
         shell: bash
-        run: uv run pytest --cov --cov-report=term-missing -m "not live"
+        run: uv run pytest --cov --cov-report=term-missing --cov-report=xml -m "not live"
+      - name: Upload coverage to Codecov
+        if: matrix.os == 'ubuntu-latest'
+        continue-on-error: true # reporting only; tokenless for this public repo
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: uvx codecov-cli==11.3.2 upload-process --file coverage.xml --fail-on-error ${CODECOV_TOKEN:+--token "$CODECOV_TOKEN"}
+
+  e2e:
+    name: End-to-end over HTTP
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *uv
+      - run: uv run pytest -m e2e -v -p no:cacheprovider
 
   container:
     name: Container build and smoke test
@@ -89,14 +113,23 @@ jobs:
       - *checkout
       - run: scripts/install_tofu.sh
       - run: tofu -chdir=infra fmt -check -recursive
-      - run: tofu -chdir=infra init -backend=false -input=false
+      - name: Init with the committed provider lock
+        run: |
+          if [[ -f infra/.terraform.lock.hcl ]]; then
+            tofu -chdir=infra init -backend=false -input=false -lockfile=readonly
+          else
+            # No lock yet: build one and print it for a session to commit.
+            tofu -chdir=infra init -backend=false -input=false
+            tofu -chdir=infra providers lock -platform=linux_amd64 -platform=darwin_arm64 >/dev/null
+            echo "::notice title=tofu-lock::$(gzip -9c infra/.terraform.lock.hcl | base64 -w0)"
+          fi
       - run: tofu -chdir=infra validate
       - run: cd infra && tflint --init && tflint
 
   checks:
     name: All checks
     if: always()
-    needs: [lint, commits, test, container, infra]
+    needs: [lint, commits, test, e2e, container, infra]
     runs-on: ubuntu-latest
     steps:
       - name: Every required job passed
@@ -139,10 +172,11 @@ jobs:
         if: steps.ready.outputs.go
         run: |
           registry="${REGION}-docker.pkg.dev/${PROJECT_ID}/swiss-courses-mcp"
-          echo "IMAGE=${registry}/server:${GITHUB_SHA::12}" >> "$GITHUB_ENV"
           gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin "https://${REGION}-docker.pkg.dev"
           docker build -t "${registry}/server:${GITHUB_SHA::12}" .
           docker push -q "${registry}/server:${GITHUB_SHA::12}"
+          # Deploy by digest, so the revision runs exactly the image that was built.
+          echo "IMAGE=$(docker inspect --format '{{index .RepoDigests 0}}' "${registry}/server:${GITHUB_SHA::12}")" >> "$GITHUB_ENV"
       - name: Apply infrastructure with the new image
         if: steps.ready.outputs.go
         run: |

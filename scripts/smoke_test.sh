@@ -8,6 +8,8 @@ curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "${headers[@]}" -d "$init
 list='{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 tools="$(curl -fsS "${headers[@]}" -H "MCP-Protocol-Version: 2025-06-18" -d "$list" "$url")"
 for tool in search_courses get_course list_universities; do
-  grep -q "\"$tool\"" <<<"$tools" || { echo "missing tool $tool"; exit 1; }
+  grep -q "\"$tool\"" <<<"$tools" || {
+    echo "missing tool $tool"; exit 1
+  }
 done
 echo "smoke test passed: $url"

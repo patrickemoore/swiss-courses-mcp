@@ -28,7 +28,10 @@ tests/         mirrors src; fixtures/ holds recorded responses; live/ hits the r
 5. Update the coverage table in the README and `docs/universities.md`.
 
 ## CI
-Every push runs lint, types, limits, dead-code and dependency checks, tests on Linux, macOS
-and Windows, a commit-authorship check and a container build with a smoke test. The `All
+Every push runs lint, types, limits, dead-code and dependency checks, shellcheck, shfmt,
+actionlint and a CITATION.cff check, tests with property tests on Linux, macOS and Windows, an
+end-to-end job over HTTP (`pytest -m e2e`), a commit-authorship check, an OpenTofu check against
+the committed provider lock and a container build with a smoke test. Superseded runs on other
+branches are cancelled. The `All
 checks` job gates them. A `live` job runs against the real catalogues on every push and daily; it reports each adapter as an annotation and does not gate.
-Work is pushed to a branch and `main` is fast-forwarded once `All checks` is green.
+Run every check locally first, then push to `main`; deploys go out by image digest.
