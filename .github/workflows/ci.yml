@@ -127,6 +127,13 @@ jobs:
           scripts/gcp_credentials.sh
       - if: steps.ready.outputs.go
         run: scripts/install_tofu.sh
+      - name: Create the image registry if needed
+        if: steps.ready.outputs.go
+        run: |
+          gcloud storage cp "gs://${PROJECT_ID}-tfstate/config.tfvars" infra/config.tfvars
+          tofu -chdir=infra init -input=false -backend-config="bucket=${PROJECT_ID}-tfstate"
+          tofu -chdir=infra apply -input=false -auto-approve -var-file=config.tfvars \
+            -var "image=unused" -target=google_artifact_registry_repository.images
       - name: Build and push the image
         if: steps.ready.outputs.go
         run: |
@@ -138,8 +145,6 @@ jobs:
       - name: Apply infrastructure with the new image
         if: steps.ready.outputs.go
         run: |
-          gcloud storage cp "gs://${PROJECT_ID}-tfstate/config.tfvars" infra/config.tfvars
-          tofu -chdir=infra init -input=false -backend-config="bucket=${PROJECT_ID}-tfstate"
           tofu -chdir=infra apply -input=false -auto-approve -var-file=config.tfvars -var "image=${IMAGE}"
           echo "URL=$(tofu -chdir=infra output -raw url)" >> "$GITHUB_ENV"
           echo "PUBLIC=$(grep -Eq '^public *= *true' infra/config.tfvars && echo 1)" >> "$GITHUB_ENV"
