@@ -165,7 +165,7 @@ jobs:
         if: steps.ready.outputs.go
         run: |
           gcloud storage cp "gs://${PROJECT_ID}-tfstate/config.tfvars" infra/config.tfvars
-          tofu -chdir=infra init -input=false -backend-config="bucket=${PROJECT_ID}-tfstate"
+          tofu -chdir=infra init -input=false -lockfile=readonly -backend-config="bucket=${PROJECT_ID}-tfstate"
           tofu -chdir=infra apply -input=false -auto-approve -var-file=config.tfvars \
             -var "image=unused" -target=google_artifact_registry_repository.images
       - name: Build and push the image
