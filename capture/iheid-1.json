@@ -1,0 +1,4 @@
+[
+ {"name": "iheid-courses.html", "url": "https://www.graduateinstitute.ch/courses", "method": "GET"},
+ {"name": "iheid-pocketcampus.html", "url": "https://iheid.pocketcampus.org/directory/coursecatalog/searchGeneric?dirId=%7B%22screenId%22%3A%22CATALOG%22%7D", "method": "GET"}
+]

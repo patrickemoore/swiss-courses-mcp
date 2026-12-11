@@ -1,0 +1,7 @@
+[
+ {"name": "hesso-mse-1.html", "url": "https://www.hes-so.ch/en/master/hes-so-master/programmes/engineering-mse/modules-mse", "method": "GET"},
+ {"name": "hesso-mse-2.html", "url": "https://www.hes-so.ch/en/master/hes-so-master/programmes/engineering-mse/modules-mse?tx_wnghesformation_listprogram%5Bpaginatedprograms%5D%5BcurrentPage%5D=2&cHash=822d39f8986b78d1a4d1591f88478561", "method": "GET"},
+ {"name": "hesso-mls-1.html", "url": "https://www.hes-so.ch/en/master/hes-so-master/programmes/life-sciences/mls-modules", "method": "GET"},
+ {"name": "hesso-mls-2.html", "url": "https://www.hes-so.ch/en/master/hes-so-master/programmes/life-sciences/mls-modules?tx_wnghesformation_listprogram%5Bpaginatedprograms%5D%5BcurrentPage%5D=2&cHash=f6a3e27e2293f7546bdac30af996a3d7", "method": "GET"},
+ {"name": "hesso-programmes.html", "url": "https://www.hes-so.ch/en/master/hes-so-master/programmes", "method": "GET"}
+]
