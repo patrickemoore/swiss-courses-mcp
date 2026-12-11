@@ -1,0 +1,8 @@
+[
+ {"name": "supsi-bachelor.html", "url": "https://www.supsi.ch/bachelor", "method": "GET"},
+ {"name": "supsi-master.html", "url": "https://www.supsi.ch/master", "method": "GET"},
+ {"name": "supsi-programme.html", "url": "https://www.supsi.ch/master-insegnamento-tedesco-secondario-1", "method": "GET"},
+ {"name": "supsi-programme-big.html", "url": "https://www.supsi.ch/bachelor-ingegneria-informatica", "method": "GET"},
+ {"name": "supsi-module.html", "url": "https://www.supsi.ch/w/algebra-lineare-1-m-b1202-", "method": "GET"},
+ {"name": "fhgr-programme.html", "url": "https://www.fhgr.ch/studium/bachelorangebot/computational-and-data-science/", "method": "GET"}
+]
