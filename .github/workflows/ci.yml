@@ -156,6 +156,24 @@ jobs:
             echo "::notice::Deployed privately (public=false); unauthenticated call answered ${code}"
           fi
 
+  epfl-index:
+    name: EPFL index
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: epfl-index
+    permissions:
+      contents: write
+    steps:
+      - *checkout
+      - *uv
+      - name: Rebuild and publish the EPFL course index
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: scripts/epfl_index.sh
+
   publish:
     name: Publish to the MCP Registry
     needs: deploy

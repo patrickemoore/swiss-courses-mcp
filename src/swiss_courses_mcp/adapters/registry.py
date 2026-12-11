@@ -2,6 +2,7 @@
 
 from swiss_courses_mcp.adapters.base import Adapter
 from swiss_courses_mcp.adapters.basel import BaselAdapter
+from swiss_courses_mcp.adapters.epfl import EPFLAdapter
 from swiss_courses_mcp.adapters.eth import ETHAdapter
 from swiss_courses_mcp.adapters.unifr import UnifrAdapter
 from swiss_courses_mcp.adapters.unige import UNIGEAdapter
@@ -14,6 +15,7 @@ from swiss_courses_mcp.core.http import Fetcher
 ADAPTER_TYPES: tuple[type[Adapter], ...] = (
     # One line per adapter, sorted by class name, so parallel additions merge cleanly.
     BaselAdapter,
+    EPFLAdapter,
     ETHAdapter,
     UNIGEAdapter,
     USIAdapter,

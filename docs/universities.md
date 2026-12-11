@@ -9,13 +9,12 @@ Status as of 11 December 2026. "Endpoint" is what the adapter calls.
 | `unige` | Geneva | `teachings/find?searchTerm=`, `teachings/{resId}` | yes | yes | One academic year per query; semester taken from activity periodicity |
 | `unibas` | Basel | `course-directory?search=1&periode=&keyword=`, `?id=`, `tree/tree_{periode}_en.json` | yes | yes | Periode: `2026004` fall 2026, `2026005` spring 2027. Lecturer e-mails are dropped |
 | `usi` | USI | `search.usi.ch/en/courses?q=`, `/en/courses/{id}` | yes | yes | No semester list; semesters computed from the calendar. Cloudflare answers 403 to cloud/data-centre IPs, so it works locally but not from a hosted instance |
+| `epfl` | EPFL | Search: the `epfl-index` release asset, rebuilt daily by CI from every bachelor, propedeutics and master study plan on `edu.epfl.ch/studyplan/en/`. Details: `edu.epfl.ch/coursebook/en/{slug}` | yes | yes | Semester from the plan columns (odd = autumn, even = spring; `MP Autumn/Spring`). Minors, CMS and doctoral plans have no semester columns and are left out of the index; their courses still open with `get_course` |
 | `unifr` | Fribourg | POST `connector.php?action=getlist` (`texte`, `page`, `semestres`); `course.html?show=` | yes | yes | First result page only (12 hits); type and language come back in French |
 | `unilu` | Lucerne | `search?Titel=&Semester=HS26`, `details?code=HS261041` | yes | yes | The WebForms portal also answers these bookmarkable GETs (cookie set on first redirect). Title search only, all hits on one page; semesters it doesn't list are not queried, since it would ignore them |
 | `unine` | Neuchâtel | WordPress `wp-json/wp/v2/pages` (embedded plan iframes), then `desc_data/plans{year}/plan_{id}_{year}.html` | yes | yes | No search upstream: a daily in-memory index of the current year's 73 study plans (one request each at 1/s, so the first search after a restart answers "still being built" for about a minute). Details come from the index; the full description is the linked PDF |
 
 ## Not yet covered
-- **EPFL.** The official `people.epfl.ch/cgi-bin/getCours` feed is keyed by unit, teacher or
-  section, so search needs a daily index built by walking sections. Planned next.
 - **Bern** (KSL, Apache Wicket): stateful. Built only after a server-side test shows it is
   reachable.
 - **UNIL.** SylviaAcad (`applicationspub.unil.ch/.../Ud/recherche.php`, `ficheCours.php`) sits

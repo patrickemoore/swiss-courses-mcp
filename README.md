@@ -15,11 +15,12 @@ It uses public, read-only data only. No student login anywhere.
 | University of Geneva (`unige`) | REST API behind pgc.unige.ch | live |
 | University of Basel (`unibas`) | Vorlesungsverzeichnis search (HTML) and programme tree (JSON) | live |
 | USI (`usi`) | search.usi.ch (HTML); blocked from cloud hosts by Cloudflare, works locally | live |
+| EPFL (`epfl`) | Daily index of edu.epfl.ch study plans; coursebook pages for details | daily |
 | University of Fribourg (`unifr`) | unifr.ch timetable (HTML) | live |
 | University of Lucerne (`unilu`) | portal.unilu.ch Vorlesungsverzeichnis (HTML) | live |
 | University of Neuchâtel (`unine`) | Published study plans (HTML), indexed daily | daily |
 
-EPFL, Bern, UNIL and HSG are planned or blocked; see
+Bern, UNIL and HSG are planned or blocked; see
 [docs/universities.md](docs/universities.md).
 
 ## Tools
