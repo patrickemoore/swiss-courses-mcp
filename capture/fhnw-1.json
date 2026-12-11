@@ -1,0 +1,60 @@
+[
+ {
+  "name": "fhnw-facets.json",
+  "url": "https://bariapi.fhnw.ch/cit_modulbeschreibungen/prod/api/search/facets",
+  "method": "POST",
+  "body": "{\"searchText\": \"\", \"facetQuery\": []}",
+  "headers": {
+   "Content-Type": "application/json",
+   "Accept": "application/json"
+  }
+ },
+ {
+  "name": "fhnw-search-hs.json",
+  "url": "https://bariapi.fhnw.ch/cit_modulbeschreibungen/prod/api/search",
+  "method": "POST",
+  "body": "{\"searchQuery\": {\"searchText\": \"machine learning\", \"facetQuery\": [{\"name\": \"translated_SemesterId\", \"values\": [{\"displayValueEnglish\": \"Autumn Semester 2026/2027\", \"displayValueGerman\": \"Herbstsemester 2026/2027\", \"value\": \"26HS\"}]}]}, \"pagingQuery\": {\"skip\": 0, \"take\": 5}}",
+  "headers": {
+   "Content-Type": "application/json",
+   "Accept": "application/json"
+  }
+ },
+ {
+  "name": "fhnw-search-fs.json",
+  "url": "https://bariapi.fhnw.ch/cit_modulbeschreibungen/prod/api/search",
+  "method": "POST",
+  "body": "{\"searchQuery\": {\"searchText\": \"Datenbanken\", \"facetQuery\": [{\"name\": \"translated_SemesterId\", \"values\": [{\"displayValueEnglish\": \"Spring Semester 2027\", \"displayValueGerman\": \"Frühlingssemester 2027\", \"value\": \"27FS\"}]}]}, \"pagingQuery\": {\"skip\": 0, \"take\": 5}}",
+  "headers": {
+   "Content-Type": "application/json",
+   "Accept": "application/json"
+  }
+ },
+ {
+  "name": "fhnw-search-value-only.json",
+  "url": "https://bariapi.fhnw.ch/cit_modulbeschreibungen/prod/api/search",
+  "method": "POST",
+  "body": "{\"searchQuery\": {\"searchText\": \"machine learning\", \"facetQuery\": [{\"name\": \"translated_SemesterId\", \"values\": [{\"value\": \"26HS\", \"displayValueGerman\": \"Herbstsemester 2026/2027\"}]}]}, \"pagingQuery\": {\"skip\": 0, \"take\": 2}}",
+  "headers": {
+   "Content-Type": "application/json",
+   "Accept": "application/json"
+  }
+ },
+ {
+  "name": "fhnw-multiple.json",
+  "url": "https://bariapi.fhnw.ch/cit_modulbeschreibungen/prod/api/PlanSemesterModul/multiple",
+  "method": "POST",
+  "body": "[\"26HS_9226191\", \"27FS_9470867\"]",
+  "headers": {
+   "Content-Type": "application/json",
+   "Accept": "application/json"
+  }
+ },
+ {
+  "name": "fhnw-detail.json",
+  "url": "https://bariapi.fhnw.ch/cit_modulbeschreibungen/prod/api/PlanSemesterModul/26HS_9226191",
+  "method": "GET",
+  "headers": {
+   "Accept": "application/json"
+  }
+ }
+]

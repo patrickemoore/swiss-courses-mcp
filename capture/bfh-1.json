@@ -1,0 +1,37 @@
+[
+ {
+  "name": "bfh-portal.html",
+  "url": "https://is-a.bfh.ch/imoniteur_OPROAD/!PORTAL6S.htm",
+  "method": "GET"
+ },
+ {
+  "name": "bfh-filter.xml",
+  "url": "https://is-a.bfh.ch/imoniteur_OPROAD/!PORTAL6S.portalCell?ww_k_cell=5018132302&zz_c_langue=de",
+  "method": "GET"
+ },
+ {
+  "name": "bfh-search-ti.xml",
+  "url": "https://is-a.bfh.ch/imoniteur_OPROAD/!PORTAL6S.portalCell?ww_k_cell=5018132302&zz_c_langue=de&ww_x_periode_5018132302=HS4341459913&ww_i_departement_5018132302=30355&ww_x_search_5018132302=machine",
+  "method": "GET"
+ },
+ {
+  "name": "bfh-search-w.xml",
+  "url": "https://is-a.bfh.ch/imoniteur_OPROAD/!PORTAL6S.portalCell?ww_k_cell=5018132302&zz_c_langue=de&ww_x_periode_5018132302=FS4341459913&ww_i_departement_5018132302=33007&ww_x_search_5018132302=marketing",
+  "method": "GET"
+ },
+ {
+  "name": "bfh-info.xml",
+  "url": "https://is-a.bfh.ch/imoniteur_OPROAD/!PORTAL6S.portalCell?ww_k_cell=2864938558&ww_n_keyFiche=249011223553656&zz_c_langue=de",
+  "method": "GET"
+ },
+ {
+  "name": "bfh-rubriques.xml",
+  "url": "https://is-a.bfh.ch/imoniteur_OPROAD/!PORTAL6S.portalCell?ww_k_cell=2864938603&ww_n_keyFiche=249011223553656&zz_c_langue=de&zz_n_refkey=466218136",
+  "method": "GET"
+ },
+ {
+  "name": "bfh-rubriques-norefkey.xml",
+  "url": "https://is-a.bfh.ch/imoniteur_OPROAD/!PORTAL6S.portalCell?ww_k_cell=2864938603&ww_n_keyFiche=249011223553656&zz_c_langue=de",
+  "method": "GET"
+ }
+]
