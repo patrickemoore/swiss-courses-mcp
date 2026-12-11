@@ -26,7 +26,7 @@ Repository = "https://github.com/patrickemoore/swiss-courses-mcp"
 Issues = "https://github.com/patrickemoore/swiss-courses-mcp/issues"
 
 [build-system]
-requires = ["uv_build>=0.11.32,<0.12.0"]
+requires = ["uv_build>=0.11.32,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
