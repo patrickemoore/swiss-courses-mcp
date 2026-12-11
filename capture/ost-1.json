@@ -1,0 +1,5 @@
+[{"name": "ost-index.html", "url": "https://studien.ost.ch/", "method": "GET"},
+ {"name": "ost-37247.json", "url": "https://studien.ost.ch/allModules/37247_M_MsTe.json", "method": "GET"},
+ {"name": "ost-43849.json", "url": "https://studien.ost.ch/allModules/43849_M_TSM_BayMachLe.json", "method": "GET"},
+ {"name": "ost-41612.json", "url": "https://studien.ost.ch/allModules/41612_M_MALEA.json", "method": "GET"},
+ {"name": "ost-37247.html", "url": "https://studien.ost.ch/allModules/37247_M_MsTe.html", "method": "GET"}]
