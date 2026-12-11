@@ -30,3 +30,9 @@ variable "contact" {
   type        = string
   default     = "https://github.com/patrickemoore/swiss-courses-mcp/issues"
 }
+
+variable "public" {
+  description = "Grant allUsers the invoker role (needs an org-policy exception for allUsers)."
+  type        = bool
+  default     = false
+}

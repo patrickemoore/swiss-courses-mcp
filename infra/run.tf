@@ -53,8 +53,10 @@ resource "google_cloud_run_v2_service" "mcp" {
   }
 }
 
-# Public, read-only data: anyone may call the MCP endpoint.
+# Public, read-only data: anyone may call the MCP endpoint once var.public is true. The
+# organisation's domain-restricted sharing policy must allow allUsers for this project first.
 resource "google_cloud_run_v2_service_iam_member" "public" {
+  count    = var.public ? 1 : 0
   name     = google_cloud_run_v2_service.mcp.name
   location = var.region
   role     = "roles/run.invoker"
