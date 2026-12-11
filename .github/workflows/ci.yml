@@ -22,9 +22,8 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
-          git init -q .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
+          # Plain git instead of a third-party action; clone detects the repo's SHA-256 format.
+          git clone -q --no-checkout "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
           git checkout -q "$GITHUB_SHA"
       - &uv
         name: Install uv and dependencies

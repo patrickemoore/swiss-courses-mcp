@@ -1,0 +1,10 @@
+{"total": 21, "parsed_query": "title='machine' and title='learning' and year='2026' and semester='HS'",
+ "exec_time_ms": 12, "results": {"363-1191-00L": {"number": "363-1191-00L", "rating": null, "units": [
+  {"id": 205718, "number": "363-1191-00L", "title": "#AI4Impact: Machine Learning for Social Impact",
+   "title_english": null, "semkez": "2026W", "credits": 3, "language": "English",
+   "levels": ["BSC", "DR", "MSC", "NDS"], "departments": [2, 7],
+   "content": "Introduces machine learning fundamentals.", "objective": "Apply ML to real problems.",
+   "exam_type": "graded semester performance", "exam_mode": null,
+   "vvz_url": "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?lerneinheitId=205718&semkez=2026W&lang=en"},
+  {"id": 209670, "number": "363-1191-00L", "title": "#AI4Impact: Machine Learning for Social Impact",
+   "semkez": "2027S", "credits": 3, "language": "English", "levels": ["BSC"]}]}}}

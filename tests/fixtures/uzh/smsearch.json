@@ -1,0 +1,9 @@
+{"@odata.count": 48, "value": [
+ {"PlanVersion": "01", "ObjectType": "SM", "ObjectId": "50464762", "AcademicYear": "2026",
+  "AcademicPeriod": "003", "ObjectTypeAndId": "SM50464762", "StartDate": "2026-08-01",
+  "EndDate": "2027-01-31", "ObjectAbbreviation": "02SMPRM1_30", "ObjectNameText": "Medical Law I",
+  "OShortText": "RWF", "OObjectId": "50000002", "Points": 6, "Category": "0240", "CategoryText": "Course"},
+ {"PlanVersion": "01", "ObjectType": "SM", "ObjectId": "50900001", "AcademicYear": "2026",
+  "AcademicPeriod": "003", "ObjectAbbreviation": "INF_ML", "ObjectNameText": "Machine Learning",
+  "OShortText": "MNF", "Points": 0, "CategoryText": ""}
+]}

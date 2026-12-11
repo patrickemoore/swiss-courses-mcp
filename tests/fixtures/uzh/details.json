@@ -1,0 +1,14 @@
+{"d": {"SmObjId": "50464762", "SmText": "Medical Law I", "SmShort": "02SMPRM1_30",
+ "Points": "6.00000", "PiqYear": "2026", "PiqSession": "003", "OrgText": "RWF",
+ "CategoryText": "Course", "OfferpatternText": "1 Semester (Every Fall Semester)",
+ "LanguageDescription": "<p>Deutsch</p>",
+ "CommonDescription": "<p>Es werden folgende Themen behandelt:<br><br>* Rechtsquellen &amp; Normen</p>",
+ "PrerequisitesDescription": "<p>Bachelorabschluss</p>",
+ "TestsDescription": "<p>Kurzreferat und schriftliche Prüfung.</p>",
+ "Partof": {"results": [
+   {"CgHighText": "Biomedical Ethics and Law", "CgLowText": "Compulsory modules"},
+   {"CgHighText": "Biomedical Ethics and Law", "CgLowText": "Electives"}]},
+ "Responsible": {"results": [{"Title": "Prof. Dr.", "FirstName": "Ada", "LastName": "Example"}]},
+ "Events": {"results": [{"EStext": "Medical Law I", "EShort": "02VLPRM1_30", "Objid": "51320042",
+   "ScheduleText": "irregular", "RoomText": "see details", "Persons": {"results": []}}]},
+ "OfferPeriods": {"__deferred": {}}}}

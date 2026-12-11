@@ -1,0 +1,22 @@
+{"_page": {"currentPage": 0, "sizePage": 3, "totalItems": 34, "totalPages": 12}, "_data": [
+ {"resId": "2026-223O341", "academicalYear": "2026", "code": "223O341",
+  "title": "Machine learning appliqué au domaine de la santé", "facultyLabel": "Faculté de médecine",
+  "studyLevel": "Bachelor", "credits": 3, "isPlannable": false,
+  "activities": [{"code": "223O341CS01", "englishTitle": null, "type": "Cours-séminaire",
+    "periodicity": "Printemps", "codeLanguage": "EN", "evaluation": null,
+    "comment": "<a href=\"https://example.org\">plus d'info</a>",
+    "courses": [{"day": null, "startHour": null, "building": " ", "room": " ", "frequency": "hebdo"}],
+    "activityTeachers": [{"displayFirstAndLastNameNoNull": "Ada Example"}]}]},
+ {"resId": "2026-14M080", "academicalYear": "2026", "code": "14M080", "title": "Apprentissage automatique",
+  "facultyLabel": "Faculté des sciences", "studyLevel": "Master", "credits": 6,
+  "activities": [
+   {"type": "Cours", "englishTitle": "Machine Learning", "periodicity": "Automne", "codeLanguage": "EN",
+    "evaluation": "Examen écrit",
+    "courses": [{"day": "Lundi", "startHour": 10, "startMinutes": 15, "endHour": 12, "endMinutes": 0,
+      "building": "Uni Dufour", "room": "U600", "frequency": "hebdo"}],
+    "activityTeachers": [{"displayFirstAndLastNameNoNull": "Bo Sample"}, {"displayFirstAndLastNameNoNull": null}]},
+   {"type": "Travaux pratiques", "periodicity": "Automne", "codeLanguage": "FR", "courses": [],
+    "activityTeachers": [{"displayFirstAndLastNameNoNull": "Bo Sample"}]}]},
+ {"resId": "2026-X1", "academicalYear": "2026", "code": "X1", "title": "Machine learning annuel",
+  "studyLevel": "Doctorat", "credits": null, "activities": []}
+]}
