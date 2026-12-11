@@ -1,11 +1,11 @@
 name: Capture
 
 # Records live responses for fixtures and endpoint research: push a branch that adds
-# capture/requests.json and read the results back as check runs (see scripts/capture.py).
+# a file capture/<name>.json and read the results back as check runs (see scripts/capture.py).
 on:
   push:
     branches-ignore: [main]
-    paths: [capture/requests.json]
+    paths: ["capture/**"]
 
 permissions:
   contents: read

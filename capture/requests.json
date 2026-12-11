@@ -1,7 +1,0 @@
-[
-  {"name": "hsg-orgs", "url": "https://integration.unisg.ch/eventapi/HsgOrganisations"},
-  {"name": "hsg-sheet-hs26.pdf", "url": "https://tools.unisg.ch/handlers/Public/CourseInformationSheet.ashx/semester/HS26/eventnumber/3,203,1.00.pdf"},
-  {"name": "hsg-sheet-fs25.pdf", "url": "https://tools.unisg.ch/handlers/Public/CourseInformationSheet.ashx/semester/FS25/eventnumber/8,045,1.00.pdf"},
-  {"name": "hsg-guest-as26.pdf", "url": "https://www.unisg.ch/fileadmin/user_upload/HSG_ROOT/_Kernauftritt_HSG/Studium/Austauschprogramme/Incoming_Gaststudierende/Course_and_examination_fact_sheet_for_guest_students_AS26.pdf"},
-  {"name": "hsg-courses-home", "url": "https://courses.unisg.ch/"}
-]
