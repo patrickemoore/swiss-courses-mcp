@@ -18,6 +18,13 @@ What has run against the real catalogues, and how to repeat it.
 
 The fixtures in `tests/fixtures/` are trimmed copies of these responses with placeholder names.
 
-## Still to confirm
-Requests from a server rather than a browser. The `live` job in CI (`pytest -m live`) runs every
-adapter against the real site daily and on every push to `main`; its result is the record.
+## 11 December 2026, from GitHub Actions (server-side, Azure IP range)
+The `live` job (`pytest -m live`) ran every adapter against the real sites:
+- **Working from a server:** UZH, ETH (vvzapi.ch), UNIGE, Basel and Fribourg: semester list,
+  "machine learning" search and course details all passed.
+- **USI:** `search.usi.ch` sits behind Cloudflare, which answers 403 to the runner's data-centre
+  IP. It works from a home connection (local stdio use) but not from a hosted instance. The
+  live check marks it as an expected failure. We do not try to get around the block.
+
+The job runs on every push and daily, and writes one annotation per check, so the latest run on
+`main` is the current record.

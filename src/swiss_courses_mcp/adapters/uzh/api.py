@@ -11,7 +11,8 @@ HOST = "https://studentservices.uzh.ch/sap/opu"
 V4 = f"{HOST}/zodatav4/sap/zcm_vvz_v4_ui/srvd/sap/zsb_vvz/0001"
 V2 = f"{HOST}/odata/uzh/vvz_data_srv"
 V2_PARAMS = {"$format": "json", "sap-client": "001", "sap-language": "EN"}
-EXPAND = "Partof,Responsible,Events,Events/Persons"
+# The service answers 500 unless the expansion matches what its own UI sends.
+EXPAND = "Partof,Organizations,Responsible,Events,Events/Persons,OfferPeriods"
 
 
 def quote(value: str) -> str:

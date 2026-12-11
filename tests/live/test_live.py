@@ -11,6 +11,8 @@ from swiss_courses_mcp.core.query import SearchQuery
 
 pytestmark = pytest.mark.live
 SEMESTER = "2026-fall"
+# Sites known to refuse requests from cloud CI runners; they still work from home connections.
+BLOCKED_FROM_CI = {"usi": "Cloudflare answers 403 to data-centre IP addresses"}
 
 
 @pytest.fixture(params=ADAPTER_TYPES, ids=lambda t: t.id)
@@ -25,6 +27,8 @@ async def test_semesters(adapter_type: type) -> None:
 
 async def test_search_then_details(adapter_type: type) -> None:
     adapter = adapter_type(Fetcher())
+    if adapter.id in BLOCKED_FROM_CI:
+        pytest.xfail(BLOCKED_FROM_CI[adapter.id])
     query = SearchQuery(text="machine learning", semester=SEMESTER, limit=5)
     found = await adapter.search(query)
     assert found, f"{adapter.id}: no results"

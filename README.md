@@ -14,7 +14,7 @@ It uses public, read-only data only. No student login anywhere.
 | ETH Zurich (`eth`) | [vvzapi.ch](https://vvzapi.ch), a community API over the VVZ | daily |
 | University of Geneva (`unige`) | REST API behind pgc.unige.ch | live |
 | University of Basel (`unibas`) | Vorlesungsverzeichnis search (HTML) and programme tree (JSON) | live |
-| USI (`usi`) | search.usi.ch (HTML) | live |
+| USI (`usi`) | search.usi.ch (HTML); blocked from cloud hosts by Cloudflare, works locally | live |
 | University of Fribourg (`unifr`) | unifr.ch timetable (HTML) | live |
 
 EPFL, Bern, Lucerne, Neuchâtel, UNIL and HSG are planned or blocked; see
