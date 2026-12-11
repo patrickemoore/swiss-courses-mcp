@@ -16,8 +16,9 @@ It uses public, read-only data only. No student login anywhere.
 | University of Basel (`unibas`) | Vorlesungsverzeichnis search (HTML) and programme tree (JSON) | live |
 | USI (`usi`) | search.usi.ch (HTML); blocked from cloud hosts by Cloudflare, works locally | live |
 | University of Fribourg (`unifr`) | unifr.ch timetable (HTML) | live |
+| University of Lucerne (`unilu`) | portal.unilu.ch Vorlesungsverzeichnis (HTML) | live |
 
-EPFL, Bern, Lucerne, Neuchâtel, UNIL and HSG are planned or blocked; see
+EPFL, Bern, Neuchâtel, UNIL and HSG are planned or blocked; see
 [docs/universities.md](docs/universities.md).
 
 ## Tools
